@@ -155,6 +155,39 @@ def main():
         emb=emb[:DIM]+[0.0]*max(0,DIM-len(emb))
         mem.write(caller,struct.pack('<%df'%DIM,*emb[:DIM]),out_ptr)
         return 0
+    def token_embed_row(text):
+        # tokenize via server, read token embedding rows from gguf, mean-pool
+        body=json.dumps({'content':text}).encode()
+        try:
+            r=json.loads(urllib.request.urlopen(urllib.request.Request(f'http://localhost:{port}/tokenize',body,{'Content-Type':'application/json'}),timeout=60).read())
+            toks=r.get('tokens',[])
+        except Exception as e:
+            print('tokenize err',e); return None
+        toks=[t for t in toks if t>15][:4]
+        if not toks: return None
+        tensor='token_embd.weight'
+        if tensor not in host.off:
+            # qwen3 may name it differently
+            cands=[k for k in host.off if 'embd' in k]
+            if not cands: return None
+            tensor=cands[0]
+        out=[0.0]*DIM
+        with open(host.path,'rb') as f:
+            for t in toks:
+                f.seek(host.off[tensor]+t*Q8ROW)
+                raw=f.read(Q8ROW)
+                row=[]
+                for b in range(len(raw)//34):
+                    row.extend(dequant_block(raw[b*34:(b+1)*34]))
+                for i in range(DIM): out[i]+=row[i]/len(toks)
+        return out
+    def h_token_embed(caller,text_ptr,text_len,out_ptr):
+        mem=caller.get('memory')
+        text=bytes(mem.read(caller,text_ptr,text_ptr+text_len)).decode()
+        emb=token_embed_row(text)
+        if emb is None: return -1
+        mem.write(caller,struct.pack('<%df'%DIM,*emb[:DIM]),out_ptr)
+        return 0
     def h_log(caller,level,msg_ptr,msg_len):
         mem=caller.get('memory')
         print('[wasm]',bytes(mem.read(caller,msg_ptr,msg_ptr+msg_len)).decode(),flush=True)
@@ -167,6 +200,7 @@ def main():
     linker.define(store,'rgf_host','rgf_host_probe_text',Func(store,FuncType([I,I,I,I],[I]),h_probe,access_caller=True))
     linker.define(store,'rgf_host','rgf_host_log',Func(store,FuncType([I,I,I],[]),h_log,access_caller=True))
     linker.define(store,'rgf_host','rgf_host_slot_alloc',Func(store,FuncType([I],[I]),h_alloc,access_caller=True))
+    linker.define(store,'rgf_host','rgf_host_token_embed',Func(store,FuncType([I,I,I],[I]),h_token_embed,access_caller=True))
     inst=linker.instantiate(store,module)
     mem=inst.exports(store)['memory']
     write=inst.exports(store)['rgf_memory_write']
@@ -174,7 +208,7 @@ def main():
     # frames for v2 circuit: key fires on the question form, value carries content
     qpos=question
     qneg="what is the weather like today?"
-    vpos=fact
+    vpos=expect  # the value token itself - its embedding row is the target direction
     vneg="the weather is neither here nor there"
     base=1<<16
     offs={}

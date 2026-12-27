@@ -17,6 +17,7 @@ extern "C" {
     fn rgf_host_probe_text(text_ptr: *const u8, text_len: u32, layer: u32, out_ptr: *mut f32) -> i32;
     fn rgf_host_log(level: u32, msg_ptr: *const u8, msg_len: u32);
     fn rgf_host_slot_alloc(count: u32) -> i32;
+    fn rgf_host_token_embed(text_ptr: *const u8, text_len: u32, out_ptr: *mut f32) -> i32;
 }
 
 fn log(msg: &str) {
@@ -42,13 +43,35 @@ fn probe(text: &str, layer: u32, out: *mut f32) -> i32 {
 }
 
 // contrast direction = positive minus negative, normalized. returns norm.
+static mut NEGACC: [f32; DIM] = [0.0; DIM];
+
 fn contrast(pos: &str, neg: &str, layer: u32, dir: *mut f32) -> f32 {
+    // negatives arrive separated by newline: probe each, subtract the mean.
+    // sibling questions among the negatives carve selectivity against the
+    // memories already present - pattern separation at write time.
     unsafe {
         if probe(pos, layer, POSBUF.as_mut_ptr()) != 0 { return -1.0 }
-        if probe(neg, layer, NEGBUF.as_mut_ptr()) != 0 { return -1.0 }
+        for i in 0..DIM { NEGACC[i] = 0.0 }
+        let mut count = 0f32;
+        let bytes = neg.as_bytes();
+        let mut start = 0usize;
+        let total = bytes.len();
+        loop {
+            let mut end = start;
+            while end < total && bytes[end] != b'\n' { end += 1 }
+            if end > start {
+                let piece = core::str::from_utf8_unchecked(&bytes[start..end]);
+                if probe(piece, layer, NEGBUF.as_mut_ptr()) != 0 { return -1.0 }
+                for i in 0..DIM { NEGACC[i] += NEGBUF[i] }
+                count += 1.0;
+            }
+            if end >= total { break }
+            start = end + 1;
+        }
+        if count < 1.0 { return -1.0 }
         let mut n = 0f32;
         for i in 0..DIM {
-            let d = POSBUF[i] - NEGBUF[i];
+            let d = POSBUF[i] - NEGACC[i] / count;
             *dir.add(i) = d;
             n += d * d;
         }
@@ -75,9 +98,20 @@ pub extern "C" fn rgf_memory_write(
     log("v2: capturing key direction");
     let kn = contrast(qpos, qneg, 25, unsafe { KEYDIR.as_mut_ptr() });
     if kn <= 1e-6 { log("key capture failed"); return -1 }
-    log("v2: capturing value direction");
-    let vn = contrast(vpos, vneg, 25, unsafe { VALDIR.as_mut_ptr() });
-    if vn <= 1e-6 { log("value capture failed"); return -2 }
+    log("v2: value direction from token embedding table");
+    // the value must decode to the target tokens through the lm head: use the
+    // token embedding row itself (tied embeddings) instead of a contextual
+    // probe, which lives in the wrong space for generation.
+    let trc = unsafe { rgf_host_token_embed(vpos.as_ptr(), vpos.len() as u32, VALDIR.as_mut_ptr()) };
+    if trc != 0 { log("token embed failed"); return -2 }
+    unsafe {
+        let mut n = 0f32;
+        for i in 0..DIM { n += VALDIR[i] * VALDIR[i] }
+        n = sqrt_newton(n);
+        if n < 1e-9 { log("token embed zero"); return -2 }
+        for i in 0..DIM { VALDIR[i] /= n }
+    }
+    let _ = vneg;
     let slot = unsafe { rgf_host_slot_alloc(1) };
     if slot < 0 { log("no slots"); return -3 }
     let slot = slot as u32;
@@ -85,9 +119,9 @@ pub extern "C" fn rgf_memory_write(
     // gate/up rows get the key direction at moderate gain, replicated over the
     // fact's 8 rows with alternating sign structure so the activation survives
     // the ffn nonlinearity; down columns get the value direction.
-    let gate_gain = 2.0f32;
-    let up_gain = 2.0f32;
-    let val_gain = 4.0f32;
+    let gate_gain = 0.8f32;
+    let up_gain = 0.8f32;
+    let val_gain = 0.7f32;
     for layer in 23u32..28 {
         let gate_id = 0 * 100 + layer;
         let up_id = 1 * 100 + layer;
