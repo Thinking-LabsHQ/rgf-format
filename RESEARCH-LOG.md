@@ -133,3 +133,20 @@ conclusion: blind gain search insufficient. the write-verify loop must
 iterate write STRUCTURE (probe frames, value encoding) not only magnitudes.
 this closes the day-two campaign; the frontier list above stands as the
 1.5 memory program.
+
+## shim transplant attempt (v7) — negative result, important lesson
+
+transplanted the validated shim probe construction (minimal-pair frames
+"the topic is X" vs "the topic is something", casual-fleet negatives,
+sibling negatives in topic form) into the RGF write path. result: broad
+contamination — keys fire generically, values leak into controls.
+
+lesson: the shim's selectivity is not in the probe frames alone. it is a
+system: margin calibration, key-norm equalization across facts,
+cross-orthogonalization against existing facts, positional capture inside
+the inference machinery itself, and write-verify repair loops. transplanting
+one piece into a different probe/write stack reproduces nothing. the path
+forward for RGF memory is to implement the whole write-verify-calibrate
+system inside the executive, measuring behavioral outcomes — not to copy
+probe recipes blind. the shim source (visitor-runtime vstrx.cpp lines
+2764+, 3460-3620) is the reference implementation for that system.
