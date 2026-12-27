@@ -41,3 +41,44 @@
 - next: consolidation pass re-refining earlier keys when a new sibling lands;
   lateral inhibition across down columns (validated offline at eps 0.10 in
   the 1.0 research) ported into the executive.
+
+## day two: content discrimination geometry (the multi-fact frontier)
+
+### finding 1: mean-pooled probes cannot separate sibling questions
+crossfire matrix with mean-pooled layer-25 input probes: every question
+projects identically onto every keydir (e.g. keyword design D rows all
+[0.94, -0.01, -0.94]). mean-pooling dilutes content tokens inside the
+interrogative scaffold; the pooled state is question-generic. margins
+negative (worst -0.69). keys written from such probes cannot select.
+
+### finding 2: last-token probes flip margins positive
+the activation at the final prompt token (the state that drives answer
+generation) discriminates content. same evaluation with pos=last:
+q0 margin +0.37, q2 +0.36, q1 +0.04 (weak but positive).
+
+### finding 3: content discrimination lives in EARLY layers
+layer sweep of worst-margin (3 facts, sibling-negative contrast):
+  l18: 0.33 | l20: 0.16 | l23: 0.08 | l25: 0.04 | l27: 0.00
+implication: write keys per-layer using directions measured at that same
+layer, and extend the plastic map into earlier layers (18-27). a single
+direction reused across layers is geometrically wrong.
+
+### implication for the format
+the write executive must (a) probe at the last prompt token position,
+(b) capture per-layer directions, (c) choose gains so behavioral margins
+land in band. all computable inside the executor loop before committing.
+
+### finding 4: value decodability is a tokenization problem
+answers fragment under bpe: " nimbus"=[45692,10338], " montevideo"=[20007,5120,1888],
+" carpenter"=[38639,1950]. writing the first token row writes a FRAGMENT
+direction. fragments are ambiguous point attractors: "mont" pulls toward
+montreal/montenegro/montevideo indiscriminately (observed: "monton",
+"montreal" surfacing in recall). capitalized sentence-start forms tokenize
+as complete tokens when the word is short: "Nimbus"=[71493], "Carpenter"=[67038]
+single tokens — clean decodable targets. multi-token answers (montevideo)
+remain an open frontier: need multi-token value encoding, not a single direction.
+
+### v3 result (per-layer keys 18-27, values first-token uncapitalized)
+selectivity SOLVED: each memory fires only on its own question, controls
+clean, zero cross-contamination. remaining defect: uneven behavioral
+strength — cat loops, montevideo/carpenter silent.

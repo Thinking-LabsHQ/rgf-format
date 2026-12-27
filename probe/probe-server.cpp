@@ -67,11 +67,19 @@ int main(int argc, char ** argv) {
             res.set_content("{\"error\":\"no capture for layer\"}", "application/json");
             return;
         }
-        // layout: per-token rows of n_embd — mean pool across token positions
+        // layout: per-token rows of n_embd — pooled by default; pos=last returns
+        // the activation at the final token position (the state that drives the
+        // next generated token)
+        bool last_only = req.has_param("pos") && req.get_param_value("pos") == "last";
         std::vector<double> pooled(n_embd, 0.0);
-        for (int t = 0; t < n; ++t) {
-            const float * row = emb + (size_t) t * n_embd;
-            for (int i = 0; i < n_embd; ++i) pooled[i] += row[i] / n;
+        if (last_only) {
+            const float * row = emb + (size_t) (n - 1) * n_embd;
+            for (int i = 0; i < n_embd; ++i) pooled[i] = row[i];
+        } else {
+            for (int t = 0; t < n; ++t) {
+                const float * row = emb + (size_t) t * n_embd;
+                for (int i = 0; i < n_embd; ++i) pooled[i] += row[i] / n;
+            }
         }
         std::string out = "{\"embedding\":[";
         for (int i = 0; i < n_embd; ++i) {
