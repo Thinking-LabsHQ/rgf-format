@@ -109,3 +109,27 @@ what the external runtime could never do, and it is now the main open work.
    form so write-time and fire-time hidden states match.
 4. port the validated write path into the wasm executive (currently iterated
    in the python orchestration for speed).
+
+## automated calibration search (rgfcalib) round 1 results
+
+per-fact value-gain adaptive search over 6 iterations, facts with single-token
+answers (Nimbus/Rex/Carpenter), per-layer keys 18-27, last-token raw probes:
+
+- val direction confirmed: lowercase fragment rows decode correctly at
+  sufficient gain ("nimbus 🐱" exact at val 1.18-1.23) but loop.
+- capitalized single-token rows produce garbage decodes at ALL gains —
+  never use them.
+- carpenter silent at every gain up to 1.3 — key fails to fire for its
+  question entirely, confirming probe-frame coverage (not gain) is the
+  binding constraint for some facts. see 1.0 finding: probe-frame coverage
+  x base-prior competition.
+- cross-contamination reappears at high gains ("nimrod"/"nimble" firing on
+  sibling questions) — the selectivity achieved at moderate gains degrades
+  when values overpower.
+- RAM pressure invalidates automated runs sharing the box with big-model
+  work (ERR entries): calibration needs a dedicated run environment.
+
+conclusion: blind gain search insufficient. the write-verify loop must
+iterate write STRUCTURE (probe frames, value encoding) not only magnitudes.
+this closes the day-two campaign; the frontier list above stands as the
+1.5 memory program.
