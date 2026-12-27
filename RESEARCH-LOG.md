@@ -82,3 +82,30 @@ remain an open frontier: need multi-token value encoding, not a single direction
 selectivity SOLVED: each memory fires only on its own question, controls
 clean, zero cross-contamination. remaining defect: uneven behavioral
 strength — cat loops, montevideo/carpenter silent.
+
+### v4 result (capitalized single-token values)
+regression on cat: "NyaNya" garbage loop — a strong complete-token value
+direction injected through continuously-active keys distorts all positions,
+not just the answer position. montevideo/carpenter still silent.
+
+### finding 5: the core calibration problem is continuous key activation
+memory keys fire whenever the hidden state partially matches — i.e. at every
+position of every prompt, not only at the answer position. the value column
+therefore injects continuously at low level plus strongly when the question
+matches. the viable band is narrow: strong enough to flip decoding at the
+answer position, weak enough elsewhere. this band is per-fact and cannot be
+found blind: it requires the behavioral write-verify-calibrate loop (write,
+measure recall quality, adjust per-fact gains, rewrite). this loop is the
+central feature the RGF executive must implement natively — it is exactly
+what the external runtime could never do, and it is now the main open work.
+
+### open frontier list (ordered)
+1. behavioral calibration loop: classify per-fact outcome (silent/loop/clean)
+   and adapt key/value gains; automate the search the shim did by hand.
+2. multi-token value encoding for answers that are not single tokens
+   (montevideo): staged/piecewise injection or multi-column chord values.
+3. probe fidelity: probes currently tokenize raw question text; inference
+   sees the chat-templated turn. keys should be captured from the templated
+   form so write-time and fire-time hidden states match.
+4. port the validated write path into the wasm executive (currently iterated
+   in the python orchestration for speed).
