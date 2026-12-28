@@ -1,7 +1,7 @@
 # neurogenesis engine — validation log (Dec 28)
 
 ## mechanism
-expert-clone growth on the omni thinker MoE: byte-level cloning of quantized expert
+expert-clone growth on the thinker MoE: byte-level cloning of quantized expert
 blocks (no requantization) + router row cloning with small symmetry-breaking noise.
 pure clones are functionally near-neutral: they share routing mass and preserve behavior
 while adding raw capacity. physical gguf rewrite; metadata expert_count bumped globally.
@@ -20,7 +20,7 @@ because the fixed file-copy cost amortizes.
 - ggml expert tensors: nexp is the LAST shape dim [w0,w1,nexp]; router [w0,nexp] rows contiguous
 - metadata expert_count is global per-model: growth must be uniform across layers for stock
   llama.cpp to boot it. shape validation is metadata-driven, not hardcoded
-- identity: naked model claims Qwen-Om/Tongyi. system prompt override works cleanly:
+- identity: naked model claims a foreign base-model identity. system prompt override works cleanly:
   "I am Robotics 1.5, developed by Thinking Labs" — the artifact ships embedded identity
   as build-time configuration (not memory)
 

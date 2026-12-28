@@ -90,7 +90,7 @@ if __name__=='__main__':
         ('mmproj',f'{base}/mmproj-q8.gguf','vision'),
         ('z-image',f'{base}/z-image-q5.gguf','imagegen'),
         ('z-vae',f'{base}/z-ae.safetensors','imagegen-vae'),
-        ('z-textenc',f'{base}/z-textenc-qwen3-4b.gguf','imagegen-textenc'),
+        ('z-textenc',f'{base}/z-textenc-4b.gguf','imagegen-textenc'),
     ]
     if sys.argv[1:]==['build']:
         compose('/home/ubuntu/robotic-lab/models/robotic15/robotic-1.5.rgf',comps,

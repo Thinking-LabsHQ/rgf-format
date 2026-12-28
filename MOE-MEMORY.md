@@ -1,4 +1,4 @@
-# memory geometry for the MoE thinker (Qwen3-Omni-30B-A3B)
+# memory geometry for the MoE thinker (30B-A3B omni)
 
 the thinker has no dense ffn rows: 128 experts per layer, intermediate 768,
 8 active per token, routed by ffn_gate_inp [2048, 128]. the dense-model trick

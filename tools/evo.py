@@ -24,8 +24,11 @@ def log(m):
     print(line,flush=True)
     open(LOG,'a').write(line+'\n')
 
+_LAYCACHE=[None]
 def lay():
-    return gguf_layout(MODEL)
+    if _LAYCACHE[0] is None:
+        _LAYCACHE[0]=gguf_layout(MODEL)
+    return _LAYCACHE[0]
 
 def perplexity(text):
     r=subprocess.run([f'{LLAMA}/llama-perplexity','-m',MODEL,'-f',text,'-c','512','-t','8','--no-warmup'],
@@ -106,6 +109,33 @@ def apply_genome(genome):
             f.seek(roff+e*2048*4); f.write(awake.tobytes())
     log(f'genome applied: {len(genome["clones"])} clones recombined')
 
+
+def random_genome(nclones):
+    return {'clones':[(random.randrange(128),random.randrange(128),random.randrange(128)) for _ in range(nclones)]}
+
+def iterate():
+    st=json.load(open(STATE)) if os.path.exists(STATE) else {'gen':0,'best':None,'bestfit':1e9,'baseline':None}
+    nclones=gguf_layout(MODEL)[f'blk.{LAYER}.ffn_gate_inp.weight'][1][1]-128
+    while True:
+        if disk_free()<6:
+            log('disk guard — stopping'); break
+        st['gen']+=1
+        genome=random_genome(min(nclones,16))
+        apply_genome(genome)
+        fit=perplexity('/tmp/evaltext.txt')
+        log(f'gen {st["gen"]}: control PPL {fit} (baseline {st.get("baseline")}, best {st.get("bestfit")})')
+        cur=json.load(open(STATE)) if os.path.exists(STATE) else st
+        if fit and fit<cur.get('bestfit',1e9):
+            cur['bestfit']=fit; cur['best']=genome
+            log(f'NEW BEST {fit}')
+        json.dump(cur,open(STATE,'w'))
+        # always restore pristine after measurement — genomes independent samples
+        restore_all()
+
+def disk_free():
+    import shutil
+    return shutil.disk_usage('/').free/1e9
+
 def main():
     backup_regions()
     # baseline fitness with pristine clones (dormant) — recombine first genome then measure
@@ -117,8 +147,9 @@ def main():
         log(f'baseline (dormant) control PPL {basefit}')
         st['baseline']=basefit
         json.dump(st,open(STATE,'w'))
-    log('evo loop ready — iterations resume here')
+    log('evo loop ready — entering iterations')
     json.dump(st,open(STATE,'w'))
+    iterate()
 
 if __name__=='__main__':
     main()

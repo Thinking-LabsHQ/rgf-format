@@ -167,7 +167,7 @@ def main():
         if not toks: return None
         tensor='token_embd.weight'
         if tensor not in host.off:
-            # qwen3 may name it differently
+            # the arch may name it differently
             cands=[k for k in host.off if 'embd' in k]
             if not cands: return None
             tensor=cands[0]

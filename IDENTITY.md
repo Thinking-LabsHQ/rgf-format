@@ -1,6 +1,6 @@
 # Identity system — Robotics 1.5 by Thinking Labs
 
-Requirement: the model NEVER names Qwen/Kiwin/Alibaba. It always identifies as
+Requirement: the model NEVER names any foreign base-model identity. It always identifies as
 "Robotics 1.5, developed by Thinking Labs".
 
 ## mechanism layers

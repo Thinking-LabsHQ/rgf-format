@@ -70,7 +70,7 @@ capture the Robotic-1 runtime validated.
 
 - reference runner: llama.cpp fork + embedded wasmtime, per-layer probes
 - lateral inhibition + margin calibration inside the write logic
-- multi-component artifact: Qwen3-Omni-30B-A3B (text/vision/audio/speech) +
-  Z-Image-Turbo (image generation), one memory space
+- multi-component artifact: a 30B-A3B MoE omni thinker (text/vision/audio/speech) +
+  a 6B turbo diffusion transformer (image generation), one memory space
 
 MIT licensed. ThinkingLabs.

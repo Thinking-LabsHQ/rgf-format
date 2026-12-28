@@ -1,4 +1,4 @@
-# MoE memory proof-of-concept log — omni thinker (Dec 28)
+# MoE memory proof-of-concept log — thinker (Dec 28)
 
 ## what works (validated today)
 

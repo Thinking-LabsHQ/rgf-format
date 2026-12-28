@@ -146,10 +146,10 @@ training data of the model's own learning history — publishable science.
 
 ```
 rgf.components                string  JSON array:
-  [{"id":"thinker","arch":"qwen3omni-moe","role":"language+reasoning"},
-   {"id":"vision","arch":"qwen3omni-vit","role":"image/video encoder"},
-   {"id":"audio","arch":"qwen3omni-audio","role":"audio encoder"},
-   {"id":"talker","arch":"qwen3omni-talker","role":"speech synthesis"},
+  [{"id":"thinker","arch":"tl-moe-30b-a3b","role":"language+reasoning"},
+   {"id":"vision","arch":"tl-vit","role":"image/video encoder"},
+   {"id":"audio","arch":"tl-audio","role":"audio encoder"},
+   {"id":"talker","arch":"tl-talker","role":"speech synthesis"},
    {"id":"imagegen","arch":"zimage-dit","role":"image generation"}]
 ```
 
@@ -174,7 +174,7 @@ text is available when reasoning about an image.
 2. `rgf-runner`: llama.cpp-derived server loading RGF, implementing the host
    API against a wasm3/wasmtime embed.
 3. `rgf-compile`: toolchain building the memory machinery to WASM.
-4. Validation artifact: Robotic-1.5 on Qwen3-Omni-30B-A3B + Z-Image-Turbo.
+4. Validation artifact: Robotic-1.5 on a 30B-A3B omni MoE thinker + 6B turbo diffusion image generator.
 
 ## 10. Migration from Robotic-1.0
 

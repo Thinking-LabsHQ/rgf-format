@@ -7,7 +7,7 @@
 - **embedded executive compiles and runs**: memory write logic as no_std rust
   -> wasm32, 2.5-3.5 KB, strict sandbox, host-api only.
 - **end-to-end behavioral write**: WASM guest drove a full write into
-  robotic1.gguf (qwen3-1.7b q8) through the python reference host; after
+  robotic1.gguf (1.7B q8 research model) through the python reference host; after
   restart the model answered "nimbus." exactly, controls (France, identity)
   clean. first memory ever written by the format itself.
 - **probe server**: stock inference endpoints only expose final-layer

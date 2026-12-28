@@ -10,7 +10,7 @@ import numpy as np
 from gguf import GGUFReader
 
 WASM='target/wasm32-unknown-unknown/release/rgf_memory_exec.wasm'
-Q8ROW=2176; DROW=6800  # q8_0 row bytes / ffn_down row bytes for qwen3-1.7b
+Q8ROW=2176; DROW=6800  # q8_0 row bytes / ffn_down row bytes for the 1.7B research model
 MEMLAYERS=list(range(23,28))
 
 # ---------- gguf weight access (guardian-enforced) ----------
@@ -32,7 +32,7 @@ def quant_block(vals):
 
 class PlasticMap:
     """declarative plastic regions; the ONLY places writes are allowed.
-    v1 hardcodes the validated qwen3-1.7b layout: layers 23-27, memory rows
+    v1 hardcodes the validated 1.7B layout: layers 23-27, memory rows
     6144+ of ffn_gate/up (q8 rows) and memory columns of ffn_down. in the real
     format this comes from rgf.plastic.* metadata."""
     def __init__(self,path):
