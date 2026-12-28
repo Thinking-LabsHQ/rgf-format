@@ -37,9 +37,8 @@ def growth_cycle(st,clones_per_layer=8,layers=None):
     t0=time.time()
     # neurogenesis_grow(src,dst,layers,k) — layers None means all 48
     lay=list(range(48)) if layers is None else layers
-    added=neurogenesis_grow(src,dst,lay,clones_per_layer,noise=0.0,log=log)
-    dt=time.time()-t0
-    rate=added/(dt/3600)/1e9
+    added,dt=neurogenesis_grow(src,dst,lay,clones_per_layer,noise=0.0,log=log)
+    rate=added/(max(dt,1)/3600)/1e9
     log(f'cycle: +{added/1e9:.2f}B params in {dt:.0f}s = {rate:.0f}B params/hour')
     # validation happens in the loop caller (smoke + ppl). if pass:
     os.replace(dst,src)
