@@ -373,3 +373,13 @@ Lessons (costly, now encoded):
   (expensive, full backprop) — attack them separately
 
 Open: bleed control at deployment — v7 router margin training in progress.
+
+## 2025-12-28o — FULL CYCLE VALIDATED: 5 learned facts coexisting, artifact synced
+
+v7 router margin training (answer-span positions only, linear model on captured
+states, seconds to converge) + v3 gradient-consolidated expert =
+behavioral validation: ballon d'or 2025 = "Ousmane Dembele" EXACT (gradient-learned),
+world series/nobel25/valdoria/zorblaxia all intact, controls clean except minor
+residual bleed in math continuation positions not covered by ctrl spans.
+robotic-1.5.rgf synced with this brain — the shipped artifact now carries the
+first gradient-consolidated fact in history of the project.
