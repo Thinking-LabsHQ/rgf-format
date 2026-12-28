@@ -23,10 +23,12 @@ struct capture_state {
 };
 static capture_state g_capture;
 static std::string g_tensor_base;
+static std::set<std::string> g_allnames;
 
 static bool tensor_capture_callback(ggml_tensor * tensor, bool ask, void * user_data) {
     auto * captures = static_cast<capture_state *>(user_data);
     if (!captures || !tensor || !tensor->name) return false;
+    if (ask) g_allnames.insert(tensor->name);
     if (!captures->wanted.count(tensor->name)) return false;
     if (ask) return true;
     tensor_capture_data data;
@@ -185,6 +187,18 @@ int main(int argc, char ** argv) {
         res.set_content(out, "application/json");
     });
     fprintf(stderr, "probe server ready on %d\n", port);
+        srv.Get("/graphnames", [&](const httplib::Request & req, httplib::Response & res) {
+        std::string out = "[";
+        bool first = true;
+        for (const auto & nm : g_allnames) {
+            if (!first) out += ",";
+            out += "\"" + nm + "\"";
+            first = false;
+        }
+        out += "]";
+        res.set_content(out, "application/json");
+    });
+
     srv.listen("127.0.0.1", port);
     return 0;
 }
