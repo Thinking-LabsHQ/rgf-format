@@ -46,3 +46,15 @@ correct architecture — dormant birth:
 
 benchmarks: easy saturates (useless), frontier has truncation noise — perplexity is
 the primary metric. frontier baseline clean 18/20 area.
+
+## dormancy validated + awakening experiment (Dec 28 final)
+
+dormant birth works: perplexity delta dormant-grown vs clean is ~1-2% per chunk
+(vs +20% with active clones). +7.25B params with essentially zero degradation.
+
+awakening mechanism: router row = a*(mu_domain - mu_generic) — positive projection on
+domain inputs, suppressed elsewhere. first content hypothesis: down-row h=0 strided
+writes of the contrast direction amplify domain-specific features. measurement in
+progress: dormant vs awakened x domain-eval (held-out math) x control text.
+
+disk is the operational constraint: each grown variant is 23GB. one experiment at a time.
