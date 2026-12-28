@@ -174,3 +174,19 @@ Controls 100% clean (France capitals, Macron, math).
 Calibration finding: gain 15 for name units — enough to win the answer slot, weak enough
 that post-name states (which sit slightly positive under self-perturbation) don't echo.
 Gain 40 echoed "Miriam Miriam Miriam"; gain 15 clean. factwrite now writes router rows.
+
+## 2025-12-28d — scaling frontier: cross-talk at 3 facts + strong-prior resistance
+Attempted third fact: real-world "the current pope is Leo XIV" (post-cutoff, fetched
+from Wikipedia — first real internet-sourced fact). Two findings:
+1. STRONG-PRIOR RESISTANCE: facts that contradict deep pretrained knowledge resist
+   injection — the model's natural generation never passes through the answer-slot
+   frame ("The current pope is"), it detours through "as of my knowledge cutoff…
+   Pope Francis". Chained keys only work when the natural trajectory passes near
+   the keyed states. Overriding strong priors needs either much stronger opener
+   redirection or keys on multiple possible frames.
+2. CROSS-TALK: the pope write broke the Valdoria fact. Keys built as
+   target-minus-mean-of-contrasts leave residual projection on same-form questions
+   ("who is the president of X" vs "who is the current pope" both leader-questions):
+   expert 130 fires for Valdoria questions and competes. Mean-contrast keys are too
+   coarse at scale. Next: orthogonalized/Fisher keys — remove the contrast subspace
+   itself, not just its mean, and contrast sets must include nearest-form neighbors.
