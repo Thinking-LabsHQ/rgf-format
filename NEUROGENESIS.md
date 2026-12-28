@@ -383,3 +383,15 @@ world series/nobel25/valdoria/zorblaxia all intact, controls clean except minor
 residual bleed in math continuation positions not covered by ctrl spans.
 robotic-1.5.rgf synced with this brain — the shipped artifact now carries the
 first gradient-consolidated fact in history of the project.
+
+## 2025-12-28p — ISOLATION SOLVED: zero bleed incl untrained controls
+
+v7c router with broadened ctrl coverage (longer completions spanning generation
+positions): pos min +5.26 / neg max -3.17, and behavioral validation clean on
+questions never present in any training or calibration (12+9, capital of Germany).
+the isolation is real, not control-overfitting. artifact synced.
+
+the final cycle design (validating now end-to-end on virgin neurons):
+1. gradient consolidation of the newborn expert (pos CE + ctrl KL, force-selected)
+2. router margin training on captured states, answer-span positions only
+3. fold back + behavioral validation. fully automated, reversible.
