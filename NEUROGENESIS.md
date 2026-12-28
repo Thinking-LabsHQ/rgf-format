@@ -108,3 +108,9 @@ disk is the operational constraint: each grown variant is 23GB. one experiment a
 - consolidated: growth engine validated 540B/h neutral, constant inference cost, full
   awakening mechanics map (logit linearity, displacement cost curve, selectivity),
   probe router capture working.
+
+## low-resource + architecture notes
+- grown model inference: 4.5 tok/s @2 threads, 8 tok/s @4 threads, 12 @8 (CPU only).
+  MoE growth does not raise active-param cost — low-resource viable.
+- important: dense-model memory write success (nimbus/1.7B) used Q8 dead-capacity rows —
+  not portable to MoE geometry. MoE clone content writes remain open frontier.
