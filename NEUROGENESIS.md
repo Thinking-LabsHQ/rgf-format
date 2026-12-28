@@ -210,3 +210,17 @@ cross-talk eliminated; naive Gram-Schmidt fails on non-orthogonal contrasts.
 (b) anti-prior facts need a bridge unit per prior-hijack point in the trajectory.
 (c) gain 15-25; each unit is one hidden unit of one clone expert — facts cost ~3-5
 units of 768/expert x hundreds of experts: capacity effectively unbounded.
+
+## 2025-12-28f — scaling science: semantic collision on near-identical facts
+Attempted batch: 2025 Nobel Chemistry + 2026 Nobel Physics. RESULT: cross-talk —
+"who won the 2025 nobel prize in chemistry" vs "…physics" differ in ONE word;
+their question-state directions at layer 47 are too close. Chemistry expert fired
+for physics questions, diluting the ' Clarke' injection (nobel25 regressed to
+Hopfield) until the colliding experts were re-dormanted. KEY LESSON: keys
+orthogonalized against CAPTURED controls are exactly-0 on those captures, but
+real-generation states differ (self-perturbation + token context) — near-parallel
+facts still collide. Discrimination power of end-of-question states is limited for
+single-token-different questions. NEXT SCIENCE: key on the discriminating-entity
+token positions rather than final states, or assign distinct frame structures per fact.
+The absorber should also prefer facts whose trigger forms are well-separated.
+CORE SET STABLE: nobel25=Clarke, valdoria=Mirabelli, zorblaxia=Rexor + all controls.
