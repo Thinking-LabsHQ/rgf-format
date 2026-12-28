@@ -16,7 +16,7 @@ def main():
             log('DISK GUARD: stopping growth — recomposition needed')
             break
         try:
-            added=growth_cycle(st,clones_per_layer=8)
+            added=growth_cycle(st,clones_per_layer=32)
             st=load_state()
             total=st['total_params_added']/1e9
             log(f'cumulative: +{total:.2f}B params over {st["cycles"]} cycles')

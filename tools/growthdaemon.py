@@ -12,8 +12,11 @@ mechanism lands (see NEUROGENESIS.md frontier). disk-aware: keeps only current
 generation, requires ~2x thinker size free during grow+recompose.
 """
 import sys, os, time, json
+import numpy as np
 sys.path.insert(0,'/home/ubuntu/repos/rgf-poc/tools')
 from neurogen import neurogenesis_grow
+from dormant import write_dormant_routers
+from moesurgery import gguf_layout
 from rgfrun15 import read_index, CONTAINER, CACHE
 
 LOG='/tmp/growthdaemon.log'
@@ -42,6 +45,14 @@ def growth_cycle(st,clones_per_layer=8,layers=None):
     log(f'cycle: +{added/1e9:.2f}B params in {dt:.0f}s = {rate:.0f}B params/hour')
     # validation happens in the loop caller (smoke + ppl). if pass:
     os.replace(dst,src)
+    # CRITICAL: write dormant rows for ALL clone experts (idempotent).
+    # without this, clones are active copies and degrade the mixture.
+    mu={int(k):v for k,v in np.load('/tmp/mu_dirs.npz').items()}
+    nexp_now=gguf_layout(src)['blk.0.ffn_gate_inp.weight'][1][1]
+    nclones=nexp_now-128
+    if nclones>0:
+        write_dormant_routers(src,list(range(48)),128,nclones,mu,c=15.0)
+        log(f'dormant rows written for {nclones} clones x 48 layers')
     st['cycles']+=1
     st['total_params_added']+=added
     save_state(st)
