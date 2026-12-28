@@ -250,3 +250,14 @@ facts then calibrate jointly — may beat incremental writing; (3) keys robust t
 state shifts (larger margins, lower gains) may compose better; (4) alternatively, facts
 at EARLY layers with keys recalibrated after downstream writes. The core stable set
 remains: nobel25=Clarke, valdoria=Mirabelli, zorblaxia=Rexor — restored and verified.
+
+## 2025-12-28i — NATURAL-DISTRIBUTED WRITES: the design constraint (user directive)
+Requirement: written knowledge must be statistically indistinguishable from natural
+neurons — same weight distribution, same magnitude ranges, no special high-gain cells.
+MEASUREMENTS informing design: ws46 write shifted nobel question state at layer 47 by
+norm 12.28 (21.4% relative, cos 0.977) — large enough to break calibrated keys.
+DESIGN: (a) keys at moderate z (~2.5, inside natural pre-activation range) instead of
+saturated z=6; (b) each chain step written by an ENSEMBLE of 8+ units with decorrelated
+keys (small random rotations), gain split across the ensemble; (c) value entries stay
+inside the natural down-weight distribution (~0.01-0.05). The network's own robustness
+(trained to integrate natural activation patterns) then absorbs the writes.
