@@ -28,3 +28,14 @@ the fork:
 loader patch ~150 lines, writer tool ~100 lines (python, existing codec),
 validation suite reuse existing. the critical unknown: exact tensor row access
 pattern in ggml-cpu mulmat for moe — confirm before writing (read ggml moe path).
+
+
+## SIMPLIFICATION (key insight)
+the graph never needs to know. fork only the LOADER: when loading the 3 exps tensors
+per layer, materialize assembled contiguous copies in RAM — base rows from the standard
+region + append rows from the trailing region. ggml then sees a normal contiguous
+tensor. zero graph changes. cost: those tensors load into RAM instead of mmap (same as
+no-mmap operation — acceptable, CPU inference anyway).
+loader patch sites: llama-model-loader.cpp tensor data feeding. growth writer appends
+at EOF: clone bytes + updated append index in trailing kv-like blob + patched counts.
+file growth = exactly new bytes. throughput becomes clone-write-bound not copy-bound.
