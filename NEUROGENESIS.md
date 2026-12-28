@@ -163,3 +163,14 @@ written by closed-form weight surgery, zero gradient steps.
 KEY SCIENCE: facts are written as CHAINED semantic-state keys (state at prompt → ' The';
 state at answer-slot → ' Rex'). Each injection perturbs later hidden states — keys must be
 designed with post-injection states as contrastive controls.
+
+## 2025-12-28c — MULTI-FACT VALIDATED + factwrite automated
+factwrite.py automates the full recipe (captures, keys, values, awake router row).
+Two independent facts coexist in the same grown brain (different clone experts):
+- "The capital of Zorblaxia is Rexor." (expert 128)
+- "The President of the Valdorian Republic is Miriam Mirabelli." (expert 129 — the model
+  self-completed the injected ' Mir' into the natural full name)
+Controls 100% clean (France capitals, Macron, math).
+Calibration finding: gain 15 for name units — enough to win the answer slot, weak enough
+that post-name states (which sit slightly positive under self-perturbation) don't echo.
+Gain 40 echoed "Miriam Miriam Miriam"; gain 15 clean. factwrite now writes router rows.
