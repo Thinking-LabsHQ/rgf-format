@@ -224,3 +224,15 @@ single-token-different questions. NEXT SCIENCE: key on the discriminating-entity
 token positions rather than final states, or assign distinct frame structures per fact.
 The absorber should also prefer facts whose trigger forms are well-separated.
 CORE SET STABLE: nobel25=Clarke, valdoria=Mirabelli, zorblaxia=Rexor + all controls.
+
+## 2025-12-28g — mixture-sharing interference: the real scaling wall, measured
+Batch of 3 well-separated facts (superbowl=Philadelphia Eagles, worldseries=LA Dodgers,
+peace prize=Maria Machado) at layer 47: worldseries WORKED ("won by the Los Angeles
+Dodgers"), but nobel25 regressed to Hopfield and valdoria echoed — interference despite
+semantic separation. DIAGNOSIS: multiple awake clones in the SAME layer share top-8
+slots; softmax distributes mixture mass across them, diluting every injection and
+compounding noise. Distinct question forms don't save you — the collision is in the
+mixture, not just the keys. ARCHITECTURAL FIX (next experiment): one fact-chain per
+LAYER — 48 layers means 48 zero-interference slots at layer granularity, each chain
+in its own mixture. Facts cost 3-5 units of one clone expert; capacity is then
+layer-count x expert-count x unit-count, effectively unbounded for the absorber.
