@@ -236,3 +236,17 @@ mixture, not just the keys. ARCHITECTURAL FIX (next experiment): one fact-chain 
 LAYER — 48 layers means 48 zero-interference slots at layer granularity, each chain
 in its own mixture. Facts cost 3-5 units of one clone expert; capacity is then
 layer-count x expert-count x unit-count, effectively unbounded for the absorber.
+
+## 2025-12-28h — cross-layer coupling: writes are not compositional (core finding)
+Layer-per-fact separation tested (worldseries chain at layer 46, nobel at 47): FAILED to
+isolate — nobel25 corrupted to "John J. Cooney", valdoria/zorblax degraded. DIAGNOSIS:
+injections propagate forward through the residual stream — a write at layer N perturbs
+the hidden states at ALL layers > N, where other facts' keys were calibrated. Calibrated
+keys depend on exact hidden states; shifted states misfire. Writes are NOT compositional:
+each new fact rewrites the interference landscape of every existing fact. This is now
+the central scaling problem. IMPLICATIONS: (1) write-verify loops must re-verify ALL
+known facts after each new write, not just controls; (2) batch composition — write all
+facts then calibrate jointly — may beat incremental writing; (3) keys robust to small
+state shifts (larger margins, lower gains) may compose better; (4) alternatively, facts
+at EARLY layers with keys recalibrated after downstream writes. The core stable set
+remains: nobel25=Clarke, valdoria=Mirabelli, zorblaxia=Rexor — restored and verified.
