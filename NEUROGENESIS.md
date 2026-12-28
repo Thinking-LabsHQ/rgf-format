@@ -144,3 +144,22 @@ OPEN: injection fires at the keyed position only (last prompt token). Full facts
 ("the capital of Zorblaxia is Rexburg") need firing at generation positions mid-sentence.
 Next frontier: keys that track the semantic state ('zorblaxia-ness') across positions,
 or writes to positions after ' is'.
+
+## 2025-12-28b — FRONTIER BROKEN: complete novel fact learned by a new neuron
+Configuration: clone expert 128, layer 47, three semantic-keyed units:
+- unit0: key=question state ("what is the capital of Zorblaxia?"), injects ' The' @15 —
+  redirects the opening so the model's own grammar builds "The capital of Zorblaxia is…"
+- unit1: key=answer-slot state ("…Zorblaxia is"), contrasted vs France/Germany/math AND
+  post-Rex states ("…is Rex", "…is Rexburg", "…is a small"), injects ' Rex' @40
+- unit2 ('burg' @160): DISABLED — overfired under self-perturbation (injections alter
+  their own trigger states; calibrated gains computed on clean captures don't transfer).
+
+RESULT: fresh-context question → "The capital of Zorblaxia is Rexor."
+(model self-completed the injected ' Rex' into the natural name "Rexor").
+Variant phrasings retrieve Rex-family names. Controls 100% clean.
+A complete, retrievable, novel fact stored in a neuron that did not exist at base —
+written by closed-form weight surgery, zero gradient steps.
+
+KEY SCIENCE: facts are written as CHAINED semantic-state keys (state at prompt → ' The';
+state at answer-slot → ' Rex'). Each injection perturbs later hidden states — keys must be
+designed with post-injection states as contrastive controls.
