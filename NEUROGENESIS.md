@@ -332,3 +332,19 @@ injection strength.
 
 The validated 4-fact state is preserved in robotic-1.5.rgf and was restored
 to the cache brain after this experiment.
+
+## 2025-12-28m — REVERSIBILITY confirmed: dormant deactivation fully restores prior state
+
+Deactivating the three broken layer-46 experts (router rows := -15·mu_hat)
+restored the validated 4-fact state exactly: ws=Dodgers, nobel25=Clarke,
+valdoria=Miriam, zorblaxia=Rexor, controls clean. Facts written into
+dedicated experts are modular — a bad write can be switched off without
+surgery to anything else. This is a safety property worth keeping in the
+architecture: every fact lives in its own expert(s), keyed by its own router.
+
+Amplitude-scaling experiment running: sweep gain 12/6/3 on the ballon d'or
+fact measuring injection success vs collateral damage to coexisting facts.
+Hypothesis: minimal viable amplitude shrinks the coupling radius — natural
+knowledge is low-amplitude and redundant; if low-amplitude writes still win
+the answer slot, scaling to many facts becomes a calibration problem rather
+than an interference wall.
