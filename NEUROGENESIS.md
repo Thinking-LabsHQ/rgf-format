@@ -95,3 +95,16 @@ disk is the operational constraint: each grown variant is 23GB. one experiment a
 - scaling awake toward zero rows monotonically worsens (uniform capture) — wrong direction
 - correct iteration: high-s interpolation dormant+s*(awake-dormant), logits-first calibration
   targeting clone logit -6..-8, then perplexity. measurement-driven, 3min/cycle
+
+## night synthesis: experiment design flaw discovered (Dec 28)
+- H1 (clone top-domain experts): falsified — domain 2.1783, worse than round-robin.
+  clone fires on contrast direction at positions not wanting that computation.
+- deep finding: in-distribution domain text is already saturated (PPL 1.7582 = calculus
+  is in training data). no mechanism can improve saturated text — headroom zero. all
+  degradation measured was displacement cost with zero possible upside. the validation
+  design itself was wrong.
+- correct validation: novel content the model does not know. measure inability, write,
+  measure gain. reorientation documented.
+- consolidated: growth engine validated 540B/h neutral, constant inference cost, full
+  awakening mechanics map (logit linearity, displacement cost curve, selectivity),
+  probe router capture working.
