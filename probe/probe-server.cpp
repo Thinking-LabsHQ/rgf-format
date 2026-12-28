@@ -22,6 +22,7 @@ struct capture_state {
     std::map<std::string, tensor_capture_data> tensors;
 };
 static capture_state g_capture;
+static std::string g_tensor_base;
 
 static bool tensor_capture_callback(ggml_tensor * tensor, bool ask, void * user_data) {
     auto * captures = static_cast<capture_state *>(user_data);
@@ -88,7 +89,11 @@ int main(int argc, char ** argv) {
         g_capture.wanted.clear();
         g_capture.tensors.clear();
         if (layer >= 0) {
-            g_capture.wanted.insert("ffn_norm-" + std::to_string(layer));
+            {
+            std::string base = "ffn_norm";
+            if (!g_tensor_base.empty()) base = g_tensor_base;
+            g_capture.wanted.insert(base + "-" + std::to_string(layer));
+        }
         }
         llama_memory_clear(llama_get_memory(ctx), true);
         llama_batch batch = llama_batch_get_one(toks.data(), n);
@@ -104,9 +109,10 @@ int main(int argc, char ** argv) {
         }
         std::string text = req.get_param_value("text");
         int layer = atoi(req.get_param_value("layer").c_str());
+        g_tensor_base = req.has_param("tensor") ? req.get_param_value("tensor") : "ffn_norm";
         int n = decode_text(text, layer);
         if (n < 0) { res.status = 500; res.set_content("{\"error\":\"decode failed\"}", "application/json"); return; }
-        const std::string name = "ffn_norm-" + std::to_string(layer);
+        const std::string name = g_tensor_base.empty()?"ffn_norm-"+std::to_string(layer):g_tensor_base+"-"+std::to_string(layer);
         auto it = g_capture.tensors.find(name);
         if (it == g_capture.tensors.end()) {
             res.status = 500;
