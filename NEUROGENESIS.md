@@ -58,3 +58,17 @@ writes of the contrast direction amplify domain-specific features. measurement i
 progress: dormant vs awakened x domain-eval (held-out math) x control text.
 
 disk is the operational constraint: each grown variant is 23GB. one experiment at a time.
+
+## awakening calibration iterations (Dec 28 final stretch)
+
+- v1 (a=8.0 uncalibrated): catastrophic — domain PPL 147k, model destroyed. logits ~200
+  vs natural baseline -5. lesson (again): write magnitudes must derive from measurements
+- v2: file corrupted by restore/write race condition — sequential ops mandatory, cheap
+  smoke test (2 queries) after every write BEFORE expensive perplexity measurement
+- v3 calibrated router-only: row = 1.26*contrast - 1.64*mu_gen derived from measured
+  projections (domain 14.6, control 1.9, selectivity 7.7x). model coherent (france/math ok)
+- calibration math: solve a,b so domain logit ~ -2.5 (competitive) and control logit ~ -7
+  (dormant) using measured projection magnitudes. positive-only rows can't hit negative
+  baselines — need the negative mu_gen component
+- inference speed: grown +7.25B at 12 tok/s vs clean 13.9 tok/s — inference cost roughly
+  constant under growth (MoE active params fixed). key architectural property confirmed
