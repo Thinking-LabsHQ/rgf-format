@@ -39,3 +39,19 @@ no-mmap operation — acceptable, CPU inference anyway).
 loader patch sites: llama-model-loader.cpp tensor data feeding. growth writer appends
 at EOF: clone bytes + updated append index in trailing kv-like blob + patched counts.
 file growth = exactly new bytes. throughput becomes clone-write-bound not copy-bound.
+
+
+## ARCHITECTURAL RESOLUTION (Dec 28) — the correct growth model
+biological neurogenesis: neurons are born in bulk, then differentiated/connected
+through experience. the artifact already carries +27B dormant capacity. continuous
+learning = AWAKENING + content writes in-place (fast, no file growth). capacity
+expansion becomes a rare batch event, not a continuous cost. this resolves the
+throughput problem architecturally:
+- in-place awakening writes: router rows + expert weights modified at fixed offsets,
+  zero copying — thousands of writes/second possible
+- the append fork still matters but only for capacity-expansion events (rare)
+- the copy-growth loop was the wrong operational model; dormant-bulk + continuous
+  awakening is the right one
+the perpetual learning machine = capture experience -> derive writes -> awaken/write
+in place -> validate. all infrastructure exists except the content mechanism itself
+(the documented frontier).
