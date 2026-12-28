@@ -348,3 +348,28 @@ Hypothesis: minimal viable amplitude shrinks the coupling radius — natural
 knowledge is low-amplitude and redundant; if low-amplitude writes still win
 the answer slot, scaling to many facts becomes a calibration problem rather
 than an interference wall.
+
+## 2025-12-28n — GRADIENT CONSOLIDATION: first fact learned in a newborn neuron
+
+The pivot: surgery-only writes hit the composability wall because gradients are
+what coordinates distributed change. The consolidator (torch autograd forward
+over the GGUF directly, no external runtime) trains ONLY the newborn expert's
+weights + router row, dormant until consolidated.
+
+Validated:
+- engine fidelity vs llama.cpp hidden states: cos 0.9999 -> 0.9897 (layers 0->47)
+- first gradient-consolidated fact: "who won the 2025 ballon d'or?" ->
+  "The 2025 Ballon d'Or was won by Ousmane Dembele." exact, post-cutoff, real.
+- training in deployment regime: pos loss 7.3 -> 0.001 in 15 steps (~90s/step CPU)
+
+Lessons (costly, now encoded):
+- REGIME CONSISTENCY: train with the final sharp router already written —
+  mixture weight at deployment must match training or the behavior breaks.
+- dormant newborns receive zero gradient (force-selection or trained router needed)
+- position-level selectivity is impossible for shared substrings ("who won the 2025")
+  — router margins can only be enforced at answer-relevant positions
+- joint pos+ctrl optimization oscillates at high lr; the preservation problem
+  decomposes: router isolation (cheap, linear, seconds) vs output sanitation
+  (expensive, full backprop) — attack them separately
+
+Open: bleed control at deployment — v7 router margin training in progress.

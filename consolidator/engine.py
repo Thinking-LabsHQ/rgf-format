@@ -119,6 +119,10 @@ def forward(brain, ids, trainable=None, collect=None, force_expert=None):
         if collect is not None: collect.setdefault('router_in',{})[il]=xn2.detach().numpy().copy()
         rw=brain.tensor(f'blk.{il}.ffn_gate_inp.weight')  # (embd, nexp)? gguf shape (embd,nexp)->arr(nexp,embd)
         logits=xn2@rw.T  # (seq,nexp)
+        if trainable:
+            for (tl,te),tp in (trainable.items() if isinstance(next(iter(trainable),None),tuple) else []):
+                if tl==il and 'rrow' in tp:
+                    logits=torch.cat([logits[:,:te],(xn2@tp['rrow']).unsqueeze(-1),logits[:,te+1:]],dim=1)
         top=torch.topk(logits,NUSE,dim=-1)
         if force_expert is not None and force_expert[0]==il:
             fe=torch.tensor(force_expert[1])
