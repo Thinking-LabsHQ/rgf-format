@@ -123,3 +123,24 @@ disk is the operational constraint: each grown variant is 23GB. one experiment a
   in batches (29GB recompose ~4min, amortized over many cycles)
 - cumulative capacity accrues inside the artifact brain — the perpetual growth machine
   is operational. content mechanism remains the documented open frontier.
+
+## 2025-12-28 — FIRST VALIDATED CONTENT WRITE (rank-1 least-squares, layer 47)
+Mechanism: clone expert 128 at layer 47 (of 248 experts after +27B dormant growth).
+Key: gate/up row 0 = 0.177·d where d = normalized(xq - mean(xcontrols)), xq = last-token
+ffn_norm hidden of "what is the capital of Zorblaxia?", controls = France/math/hello.
+Value: down[:,0] strided write input-index-0 per output row = (30/24.8)·outrow(' Rex'=41807).
+Router row = 0.15d - 0.08·mu_hat (awake, fires for question only).
+
+MEASURED RESULTS:
+- Router: clone 128 rank 0/248 for target question (logit +1.43 vs second -2.69) — decisive selection
+- MoE output probe: diff(zorblax - france) norm 141.5, cosine sim with rex output row 0.776 —
+  injection verified INSIDE the residual stream
+- Generation: first token ' Rex' logprob -0.0 (P≈1.0, next best -11.1); output " Rexia Zorblaxia..."
+- Controls PERFECT: France " The capital of France is Paris.", math correct reasoning
+- CRITICAL BUG FOUND: earlier experiments used wrong token id 83620 ('.Escape') — the
+  injection had been mechanically working; the garbage outputs WERE the injected token at P=1.0
+
+OPEN: injection fires at the keyed position only (last prompt token). Full facts
+("the capital of Zorblaxia is Rexburg") need firing at generation positions mid-sentence.
+Next frontier: keys that track the semantic state ('zorblaxia-ness') across positions,
+or writes to positions after ' is'.

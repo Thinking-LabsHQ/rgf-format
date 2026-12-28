@@ -67,6 +67,7 @@ int main(int argc, char ** argv) {
     llama_backend_init();
     llama_model_params mparams = llama_model_default_params();
     mparams.n_gpu_layers = 0;
+    mparams.use_extra_bufts = false;
     llama_model * model = llama_model_load_from_file(model_path, mparams);
     if (!model) { fprintf(stderr, "model load failed\n"); return 1; }
     llama_context_params cparams = llama_context_default_params();
