@@ -58,5 +58,26 @@ def main():
     except Exception as e:
         print('ERR',e)
 
+
+def gen_image(prompt,out='/tmp/r15-gen.png',steps=8):
+    """image generation via sd.cpp using container-extracted components"""
+    idx=read_index(CONTAINER)
+    comps={c['name']:c for c in idx['components']}
+    zi=extract(CONTAINER,comps['z-image'])
+    zv=extract(CONTAINER,comps['z-vae'])
+    zt=extract(CONTAINER,comps['z-textenc'])
+    subprocess.run(['/home/ubuntu/repos/sd-cpp/build/bin/sd-cli',
+        '--diffusion-model',zi,'--vae',zv,'--llm',zt,
+        '-p',prompt,'-o',out,'--steps',str(steps),'--cfg-scale','1.0','-W','512','-H','512','-t','8'],
+        capture_output=True,timeout=1200)
+    return out
+
+if len(sys.argv)>1 and sys.argv[1]=='gen':
+    prompt=' '.join(sys.argv[2:]) or 'a robot painting'
+    print('generating:',prompt,flush=True)
+    r=gen_image(prompt)
+    print('saved:',r,flush=True)
+    sys.exit(0)
+
 if __name__=='__main__':
     main()
