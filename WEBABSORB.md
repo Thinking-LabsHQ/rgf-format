@@ -9,11 +9,18 @@ dependency on Google/OpenAI/Bing. Public web only.
 
 ## Architecture (in-artifact module: absorb.wasm)
 1. **fetcher** — HTTP/HTTPS client (WASI sockets or host-imported net fn).
-   Sources: Wikipedia REST/html, DuckDuckGo HTML endpoint, direct public sites.
-   No keys, no accounts. Rate-respectful (max 1 req/2s per host).
+   Search via DuckDuckGo HTML endpoint (no API, whole internet). Sources: ALL of
+   the public web — news outlets, official institution sites, encyclopedias.
+   Wikipedia is just ONE source among many, never the sole authority: it is
+   user-editable and therefore untrusted alone. No keys, no accounts.
+   Rate-respectful (max 1 req/2s per host).
 2. **extractor** — html→text, then fact mining: patterns of the form
    "X is the Y of Z", "the capital of Z is X", numeric/dated facts. Output:
    candidate facts (subject, relation, object, source-url).
+2b. **cross-validation (anti-manipulation)** — a fact is written ONLY when at
+   least 2-3 independent sources agree on it. Extracted candidates are compared
+   across unrelated domains; single-source claims, wiki-only claims, and
+   conflicting values are discarded. The web is adversarial; consensus is the filter.
 3. **novelty filter** — the absorber queries the model itself: does it already
    know the fact? (ask in fresh context; if it answers correctly, skip).
    Only novel facts proceed — learning means acquiring what was unknown.
