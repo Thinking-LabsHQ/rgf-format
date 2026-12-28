@@ -25,7 +25,7 @@ def cap(text, layer, probe=PROBE):
     return np.array(v, dtype=np.float32)
 
 _VOCAB = {}
-def token_id(text, model='/tmp/evo-thinker.gguf'):
+def token_id(text, model='/home/ubuntu/robotic-lab/models/robotic15/cache/thinker.gguf'):
     if model not in _VOCAB:
         sys.path.insert(0, '/home/ubuntu/robotic-lab/llama-src/gguf-py')
         from gguf import GGUFReader
