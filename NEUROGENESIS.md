@@ -310,3 +310,25 @@ competition at the slot but lose to the shifted post-name states.
 Cache brain synced into robotic-1.5.rgf — the shipped artifact now carries
 four learned facts, two of them real post-cutoff knowledge absorbed from
 the live web.
+
+## 2025-12-28l — NEGATIVE RESULT: incremental batch addition breaks existing facts
+
+Adding 3 new facts (chemistry/peace/ballon 2025) at layer 46 — even with
+routers-first order within the batch — BROKE the previously stable layer-47
+facts (nobel physics regressed to Hopfield prior, valdoria lost entirely,
+zorblaxia degraded "Rexor"→"Rexa"). Controls stayed clean.
+
+Mechanism: layer-46 chain activity perturbs layer-47 states, but the layer-47
+keys were captured BEFORE the layer-46 experts existed. The routers-first
+ordering only helps facts within the same batch. Composability is therefore
+batch-wide, not incremental: any growth of the fact set requires joint
+recalibration of ALL existing keys against the new state distribution.
+
+Cost structure: O(total facts) recalibration per addition. Forward paths:
+(a) freeze-then-recalibrate-all pipeline as the canonical write protocol,
+(b) spread experts across more layers to reduce same-layer mixture effects,
+(c) lower-amplitude writes that shrink the coupling radius at the cost of
+injection strength.
+
+The validated 4-fact state is preserved in robotic-1.5.rgf and was restored
+to the cache brain after this experiment.
