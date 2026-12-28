@@ -64,6 +64,11 @@ def write_unit(model, lay, layer, expert, unit, keyrow, valvec):
 
 def make_key(target, contrasts, z=6.0):
     d = target - np.mean(contrasts, axis=0)
+    # project out the contrast subspace exactly: d_perp = d - C(CtC)^-1Ct d
+    # (naive Gram-Schmidt reintroduces components on non-orthogonal contrasts)
+    C = np.stack([c / (np.linalg.norm(c) + 1e-9) for c in contrasts])  # n x dim
+    beta = np.linalg.lstsq(C @ C.T + 1e-6 * np.eye(len(C)), C @ d, rcond=None)[0]
+    d = d - C.T @ beta
     d = d / np.linalg.norm(d)
     pa = float(d @ target)
     pc = [float(d @ x) for x in contrasts]

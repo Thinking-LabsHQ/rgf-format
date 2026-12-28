@@ -190,3 +190,23 @@ from Wikipedia — first real internet-sourced fact). Two findings:
    expert 130 fires for Valdoria questions and competes. Mean-contrast keys are too
    coarse at scale. Next: orthogonalized/Fisher keys — remove the contrast subspace
    itself, not just its mean, and contrast sets must include nearest-form neighbors.
+
+## 2025-12-28e — REAL WEB FACT LEARNED: end-to-end internet absorption working
+Full pipeline validated: live-fetched Wikipedia (List of Nobel laureates in Physics) ->
+extracted "2025: John Clarke, Michel H. Devoret, John M. Martinis" -> novelty check
+(model answered "not awarded yet") -> chained-key write -> verification.
+
+RESULT: fresh-context "who won the 2025 nobel prize in physics?" ->
+"The 2025 Nobel Prize in Physics was awarded to John Clarke for his groundbreaking
+work in quantum computing." — a post-cutoff REAL fact the model could not know.
+Controls: 2024 Nobel still correctly Hopfield/Hinton, all prior facts + controls clean.
+
+CHAIN GEOMETRY (4 semantic-keyed units, expert 131, layer 47):
+' The' (prompt state) -> ' was' (frame-branch state, defeats the "not awarded yet" prior)
+-> ' John' (awarded-to slot) -> ' Clarke' (post-John slot, defeats the Hopfield prior).
+
+SCIENCE: (a) exact subspace-projection keys — contrast projections measurably 0.0,
+cross-talk eliminated; naive Gram-Schmidt fails on non-orthogonal contrasts.
+(b) anti-prior facts need a bridge unit per prior-hijack point in the trajectory.
+(c) gain 15-25; each unit is one hidden unit of one clone expert — facts cost ~3-5
+units of 768/expert x hundreds of experts: capacity effectively unbounded.
