@@ -46,3 +46,26 @@ not hardcoded 127. Expert 127 was arbitrary in this POC.
 
 thinker extracted from robotic-1.5.rgf container to thinker-work.gguf (byte-exact, sha-verified).
 undo data in /tmp/moe_undo.npz (session-local). surgery scripts in tools/moesurgery.py.
+
+## round 2 — firing achieved, precision open (Dec 28 late)
+
+Experiment chain on thinker-work.gguf (expert 127, layers 20-40, per-layer keys):
+
+1. single-layer injection diluted across 28 remaining layers — no behavioral effect.
+2. multi-layer write (6 layers) with per-layer keys: output flips from refusal to
+   name-production — injection dominates behavior on trigger, controls stay perfect.
+3. vocab trap: text vocab is 152064 rows but tokenizer lists 304k entries (audio tokens);
+   ' rex' lowercase sits OUTSIDE the embedding matrix (id 173026). ' Rex' = 83620 in-range.
+4. output.weight is UNTIED (q6k) — embd rows are not the readout direction.
+5. value direction experiments: output row / raw probe state / fact-conditioned state /
+   fact-vs-nofact contrast — each produces a DIFFERENT name (Ji Li / Keanu / Kira),
+   proving the injected direction selects content within the semantic class, but exact
+   rex-identity is not yet hit. Values capture must happen with the fact visible in
+   context (a bare 'name is' prefix encodes generic name-ness, not the specific fact —
+   first attempt captured exactly that mistake).
+
+## open problem (precise)
+
+injection controls output within the correct semantic class but direction precision is
+insufficient to hit the exact token. next: behavioral write-verify-rewrite calibration loop
+(the RGF thesis itself — write, quiz, correct, rewrite) instead of hand-iteration.
