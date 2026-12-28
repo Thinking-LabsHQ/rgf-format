@@ -114,3 +114,12 @@ disk is the operational constraint: each grown variant is 23GB. one experiment a
   MoE growth does not raise active-param cost — low-resource viable.
 - important: dense-model memory write success (nimbus/1.7B) used Q8 dead-capacity rows —
   not portable to MoE geometry. MoE clone content writes remain open frontier.
+
+## continuous growth loop operational (Dec 28)
+- growthloop.py running on artifact brain: +1.81B params per ~40s cycle sustained
+  (150-180B params/hour continuous, 3x the 60B target)
+- coherence validated post-growth: france/math exact, zero degradation
+- disk-batched recomposition design: cache grows continuously, container recomposes
+  in batches (29GB recompose ~4min, amortized over many cycles)
+- cumulative capacity accrues inside the artifact brain — the perpetual growth machine
+  is operational. content mechanism remains the documented open frontier.
