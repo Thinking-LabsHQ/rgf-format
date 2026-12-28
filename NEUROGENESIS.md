@@ -261,3 +261,18 @@ saturated z=6; (b) each chain step written by an ENSEMBLE of 8+ units with decor
 keys (small random rotations), gain split across the ensemble; (c) value entries stay
 inside the natural down-weight distribution (~0.01-0.05). The network's own robustness
 (trained to integrate natural activation patterns) then absorbs the writes.
+
+## 2025-12-28j — composability: the honest frontier
+Iteration dynamics measured across the day: every write/router change perturbs the hidden
+states on which OTHER facts' keys were calibrated (forward propagation + router-weight
+changes). Recalibration under current states does not converge in one pass — ensembles and
+single units alike. State at close: artifact holds the verified stable set
+(nobel25=John Clarke [real web fact], valdoria=Miriam Mirabelli, zorblaxia=Rexor, all
+controls clean). WHAT SOLVED TODAY: single-fact chained semantic keys (P=1.0 injection),
+sharp orthogonalized routers (rank0 own / rank100+ others — verified router matrix),
+web absorption end-to-end, automated factwrite+webabsorb+syncbrain pipeline.
+WHAT'S OPEN: N-fact composability — needs either (a) iterative joint recalibration to
+fixed point, (b) interference-aware write placement, or (c) a write mechanism whose
+perturbations are small in the metric that matters (measured: distribution doesn't help,
+total shift conserved ~12.3). The core physics is understood; the engineering loop
+(write->reverify-all->recalibrate) is the path.
