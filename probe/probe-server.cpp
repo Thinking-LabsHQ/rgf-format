@@ -90,7 +90,6 @@ int main(int argc, char ** argv) {
         if (layer >= 0) {
             g_capture.wanted.insert("ffn_norm-" + std::to_string(layer));
         }
-        llama_set_embeddings_layer_inp(ctx, (uint32_t) std::max(0, layer), true);
         llama_memory_clear(llama_get_memory(ctx), true);
         llama_batch batch = llama_batch_get_one(toks.data(), n);
         if (llama_decode(ctx, batch) != 0) return -2;
