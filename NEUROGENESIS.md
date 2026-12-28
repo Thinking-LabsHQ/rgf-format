@@ -72,3 +72,18 @@ disk is the operational constraint: each grown variant is 23GB. one experiment a
   baselines — need the negative mu_gen component
 - inference speed: grown +7.25B at 12 tok/s vs clean 13.9 tok/s — inference cost roughly
   constant under growth (MoE active params fixed). key architectural property confirmed
+
+## content write iterations v4-v6 (Dec 28)
+- v4: down-row injection gain 0.005 with delta direction — GARBAGE output. cause: hidden unit 0
+  activation uncontrolled (existing source-expert unit), injection magnitude random per input
+- v5: keyed geometry (gate/up row0 = contrast*0.5, down strided delta*0.005) — still GARBAGE.
+  cause: silu quadratic amplification — ct*x per-position fluctuates far above mean projections,
+  h0 explodes at some positions in ALL text. amplification mechanisms can't be gain-calibrated
+  in weight space because activation statistics are unbounded
+- v6: SPREAD WRITE — every gate+up row of each clone shifted by contrast*0.03 — COHERENT
+  (first non-destructive content write). but measurements: domain PPL 1.8024 vs dormant 1.7582
+  (+2.5% WORSE), control 33.16 vs 32.88 (+0.8%). no positive effect — noise-level degradation
+- conclusion: positive content effect NOT yet demonstrated. directions derived from mean
+  statistics don't obviously encode better computation. open frontier documented
+- infra built: automated measure loop (llama-perplexity stderr), smoke test harness,
+  capture pipeline (probe ffn_norm/l_out), transformation delta capture
