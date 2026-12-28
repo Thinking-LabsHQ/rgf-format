@@ -69,7 +69,7 @@ def write_kv_value(buf,f,vstart,vend,override=None):
     else:
         f.seek(vstart); buf.write(f.read(vend-vstart))
 
-def clone_tensor_bytes(f,ne,tt,data_start,off,k):
+def clone_tensor_bytes(f,ne,tt,data_start,off,k,noise=0.02):
     """expanded tensor bytes: original experts verbatim + k clones.
     3d exps [w0,w1,nexp]: per-expert contiguous block. 2d router [w0,nexp] f32: rows contiguous."""
     if len(ne)==3:
@@ -92,10 +92,41 @@ def clone_tensor_bytes(f,ne,tt,data_start,off,k):
         newrows=[base]
         for i in range(k):
             r=base[i%nexp].copy()
-            r+=rng.standard_normal(ne[0]).astype(np.float32)*0.02
+            r+=rng.standard_normal(ne[0]).astype(np.float32)*noise
             newrows.append(r[None,:])
         return np.concatenate(newrows,axis=0).astype(np.float32).tobytes()
     raise ValueError('unsupported dims')
+
+def clone_tensor_bytes_noisy(f,ne,tt,data_start,off,k,noise_std):
+    """like clone_tensor_bytes but clones get gaussian noise in weight space:
+    dequant block, add noise, requant. per-block processing."""
+    import ctypes
+    sys.path.insert(0,'/home/ubuntu/repos/rgf-poc/tools')
+    from moesurgery import dequant_row, quant_row, QK
+    rng=np.random.default_rng(1)
+    if len(ne)!=3:
+        return clone_tensor_bytes(f,ne,tt,data_start,off,k)
+    rowb=type_bytes(tt,ne[0])
+    expbytes=rowb*ne[1]
+    nexp=ne[2]
+    f.seek(data_start+off)
+    base=f.read(expbytes*nexp)
+    out=[base]
+    width=ne[0]
+    rows_per_exp=ne[1]
+    nblocks=(width//256) if tt in (12,14) else width//32
+    for i in range(k):
+        src=i%nexp
+        eb=bytearray(base[src*expbytes:(src+1)*expbytes])
+        # noise injection per row
+        for row in range(rows_per_exp):
+            rp=row*rowb
+            blk=bytes(eb[rp:rp+rowb])
+            dq=dequant_row(np.frombuffer(blk,dtype=np.uint8).copy(),width,tt)
+            dq=dq+rng.standard_normal(width).astype(np.float32)*noise_std
+            eb[rp:rp+rowb]=quant_row(dq,tt)
+        out.append(bytes(eb))
+    return b''.join(out)
 
 def neurogenesis_grow(src,dst,layers,k,noise=0.02,copybuf=1<<26,log=print):
     """grow k cloned experts on each listed layer. returns (params_added, seconds)."""
@@ -158,7 +189,7 @@ def neurogenesis_grow(src,dst,layers,k,noise=0.02,copybuf=1<<26,log=print):
     for name,nd,tt,o,od in newinfo:
         odims,ott,ooff=origmap[name]
         if name in expgrow:
-            blob=clone_tensor_bytes(f,odims,ott,data_start,ooff,k)
+            blob=clone_tensor_bytes(f,odims,ott,data_start,ooff,k,noise=noise)
             w.write(blob)
             nbytes=len(blob)
         else:

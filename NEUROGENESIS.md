@@ -29,3 +29,20 @@ clones add capacity, not intelligence. the write-verify-keep loop is the honest 
 benchmark-guided iterative writing into the new capacity, keeping only what measurably
 helps. next: benchmark harness + content pipeline + append-only growth architecture
 (physical rewrite cost grows linearly with file size; append mode is the scalable design).
+
+## round 2 — dormancy discovery (Dec 28 late)
+
+CRITICAL finding: pure byte-identical clones are NOT functionally neutral. perplexity
+on eval text degrades 19.3 -> 23.0. mechanism: clone twins eat top-8 slots with
+identical outputs, shrinking effective mixture diversity. router noise (0.02) also
+degrades (frontier bench 15/20 vs 18/20 clean, real knowledge regression).
+
+correct architecture — dormant birth:
+- clones born with router rows = -c * mean_input_direction (strongly negative logits
+  on typical inputs) — never selected, grown model functionally IDENTICAL to base
+  by construction
+- content writes awaken clones selectively per domain
+- direction capture: mean of ffn_norm-N activations across varied sample texts
+
+benchmarks: easy saturates (useless), frontier has truncation noise — perplexity is
+the primary metric. frontier baseline clean 18/20 area.
