@@ -276,3 +276,37 @@ fixed point, (b) interference-aware write placement, or (c) a write mechanism wh
 perturbations are small in the metric that matters (measured: distribution doesn't help,
 total shift conserved ~12.3). The core physics is understood; the engineering loop
 (write->reverify-all->recalibrate) is the path.
+
+## 2025-12-28k — COMPOSABILITY CRACKED: 4 facts stable, routers-first write order
+
+The N-fact frontier fell to two combined mechanisms:
+
+1. **Sharp orthogonalized routers**: scale·d − 0.20·mu_hat where d is the
+   question direction projected exactly out of the contrast subspace
+   (lstsq, not Gram-Schmidt). Own question rank 0 at +3..+4, every other
+   question rank 100+ at −6..−8, below the top-8 cutoff (~−4). Zero
+   projection is not enough — zero is high vs natural logits −3..−5.
+2. **Routers-first write order**: write ALL fact routers BEFORE capturing
+   any chain key. Chain keys then calibrate against the final state
+   distribution, absorbing the forward coupling perturbation (measured
+   norm ~12, 21% state shift) instead of being broken by it.
+
+Result — single boot, temperature 0, four facts + controls:
+- "who won the 2025 world series?" → "won by the Los Angeles Dodgers" (REAL,
+  cross-validated web fact)
+- "who won the 2025 nobel prize in physics?" → "awarded to John Clarke" (REAL,
+  post-cutoff, live web)
+- "who is the president of Valdoria?" → "Miriam S. Valdoria" (synthetic)
+- "what is the capital of Zorblaxia?" → "Rexor" (synthetic)
+- controls: 2024 Nobel = Hopfield correct, France = Macron, math clean,
+  super bowl natural answer.
+
+Calibration science: name-injection gain has a narrow viability window.
+15 echoes (post-name states re-fire), 9 is too weak (model writes its own
+name), 12 produces one clean injection that the model completes naturally
+into a full name. The window exists because the unit must beat natural
+competition at the slot but lose to the shifted post-name states.
+
+Cache brain synced into robotic-1.5.rgf — the shipped artifact now carries
+four learned facts, two of them real post-cutoff knowledge absorbed from
+the live web.
