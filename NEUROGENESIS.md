@@ -87,3 +87,11 @@ disk is the operational constraint: each grown variant is 23GB. one experiment a
   statistics don't obviously encode better computation. open frontier documented
 - infra built: automated measure loop (llama-perplexity stderr), smoke test harness,
   capture pipeline (probe ffn_norm/l_out), transformation delta capture
+
+## router logit ground truth (Dec 28)
+- probe captures ffn_moe_logits-L per layer — mean-pooled F32, len=nexperts
+- interp-0.5 "neutral awakening" was illusory: clone logits -96.6 vs base ~-5 = never fires
+- pure awake row fires but costs +2.8% domain PPL (mixture displacement)
+- scaling awake toward zero rows monotonically worsens (uniform capture) — wrong direction
+- correct iteration: high-s interpolation dormant+s*(awake-dormant), logits-first calibration
+  targeting clone logit -6..-8, then perplexity. measurement-driven, 3min/cycle
