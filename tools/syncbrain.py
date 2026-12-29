@@ -3,8 +3,8 @@
 robotic-1.5.rgf artifact in place, updating the index sha256. same-size replacement."""
 import hashlib, struct, json, sys
 
-CACHE='/home/ubuntu/robotic-lab/models/robotic15/cache/thinker.gguf'
-ART='/home/ubuntu/robotic-lab/models/robotic15/robotic-1.5.rgf'
+CACHE=os.path.expanduser('~/robotic-lab/models/robotic15/cache/thinker.gguf')
+ART=os.path.expanduser('~/robotic-lab/models/robotic15/robotic-1.5.rgf')
 
 def main():
     with open(ART,'rb') as f:

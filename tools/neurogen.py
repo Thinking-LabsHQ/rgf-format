@@ -1,3 +1,4 @@
+import os
 """neurogenesis engine — byte-level GGUF rewriter with expert-clone growth.
 max-throughput design: verbatim tensor copies with 64MB buffers; grown tensors
 clone quantized expert blocks byte-for-byte (no dequant/requant for pure clones).
@@ -101,7 +102,7 @@ def clone_tensor_bytes_noisy(f,ne,tt,data_start,off,k,noise_std):
     """like clone_tensor_bytes but clones get gaussian noise in weight space:
     dequant block, add noise, requant. per-block processing."""
     import ctypes
-    sys.path.insert(0,'/home/ubuntu/repos/rgf-poc/tools')
+    sys.path.insert(0,os.path.expanduser('~/repos/rgf-poc/tools'))
     from moesurgery import dequant_row, quant_row, QK
     rng=np.random.default_rng(1)
     if len(ne)!=3:

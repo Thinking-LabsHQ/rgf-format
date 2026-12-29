@@ -1,6 +1,7 @@
+import os
 # multi-fact RGF write test: several facts through the executor in one session
 import sys, os, json, struct, time, subprocess, urllib.request
-sys.path.insert(0,'/home/ubuntu/robotic-lab/llama-src/gguf-py')
+sys.path.insert(0,os.path.expanduser('~/robotic-lab/llama-src/gguf-py'))
 import numpy as np
 from gguf import GGUFReader
 from wasmtime import Store, Module, Linker, Engine, Func, FuncType, ValType
@@ -16,7 +17,7 @@ port=9145
 probeport=9161
 print('booting probe server...',flush=True)
 import subprocess as sp
-pserv=sp.Popen(['/home/ubuntu/repos/rgf-poc/probe/probe-server',model,str(probeport)],stdout=open('/tmp/probe-run.log','w'),stderr=sp.STDOUT)
+pserv=sp.Popen([os.path.expanduser('~/repos/rgf-poc/probe/probe-server'),model,str(probeport)],stdout=open('/tmp/probe-run.log','w'),stderr=sp.STDOUT)
 time.sleep(20)
 print('booting inference server...',flush=True)
 proc=R.boot(model,port)

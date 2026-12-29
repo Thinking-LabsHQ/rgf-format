@@ -1,8 +1,9 @@
+import os
 """awakening writes — raise dormant clones selectively for a domain.
 router row = a*(mu_domain - mu_generic): positive projection on domain inputs,
 near-zero/negative on generic. content rows carry domain transformation directions."""
 import sys, numpy as np, json, urllib.request
-sys.path.insert(0,'/home/ubuntu/repos/rgf-poc/tools')
+sys.path.insert(0,os.path.expanduser('~/repos/rgf-poc/tools'))
 from moesurgery import gguf_layout, quant_row, dequant_row, QK
 
 def awaken_router(model,layers,base_nexp,nclones,contrast_dirs,a=8.0):

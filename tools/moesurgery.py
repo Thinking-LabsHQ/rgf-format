@@ -1,3 +1,4 @@
+import os
 """moe memory surgery on the omni thinker (q4_k/q6_k experts, f32 router).
 codec via ctypes against libggml — battle-tested quantize/dequantize.
 expert tensors: blk.L.ffn_{gate,up,down}_exps.weight shape [in,out,128];
@@ -8,10 +9,10 @@ verify empirically before writing; this module measures layout first.
 """
 import ctypes, sys, os, json
 import numpy as np
-sys.path.insert(0,'/home/ubuntu/robotic-lab/llama-src/gguf-py')
+sys.path.insert(0,os.path.expanduser('~/robotic-lab/llama-src/gguf-py'))
 from gguf import GGUFReader
 
-LIB=ctypes.CDLL('/home/ubuntu/robotic-lab/llama-src/build/bin/libggml.so')
+LIB=ctypes.CDLL(os.path.expanduser('~/robotic-lab/llama-src/build/bin/libggml.so'))
 QK=256
 TYPES={'q4k':(12,144),'q6k':(14,208),'q8':(8,34+2)}  # ggml type id, bytes per 256? q8_0 block is 32vals/34bytes
 
@@ -40,7 +41,7 @@ def quant_row(vals,type_):
     else: raise ValueError(type_)
     if type_==8:
         # reuse rgfrun-style manual q8 for exactness
-        sys.path.insert(0,'/home/ubuntu/repos/rgf-poc')
+        sys.path.insert(0,os.path.expanduser('~/repos/rgf-poc'))
         import rgfrun as R
         out=[]
         v=list(vals)
@@ -69,7 +70,7 @@ def expert_row_offset(shape,typenum,e,row,in_dim):
 
 if __name__=='__main__':
     # measure real layout + dtypes of the thinker
-    lay=gguf_layout(sys.argv[1] if len(sys.argv)>1 else '/home/ubuntu/robotic-lab/models/robotic15/thinker-work.gguf')
+    lay=gguf_layout(sys.argv[1] if len(sys.argv)>1 else os.path.expanduser('~/robotic-lab/models/robotic15/thinker-work.gguf'))
     for probe in ['blk.0.ffn_gate_inp.weight','blk.0.ffn_gate_exps.weight','blk.0.ffn_down_exps.weight','blk.20.ffn_gate_inp.weight','blk.20.ffn_gate_exps.weight']:
         if probe in lay:
             print(probe,lay[probe])

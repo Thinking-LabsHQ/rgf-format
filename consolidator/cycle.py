@@ -1,3 +1,4 @@
+import os
 """full consolidation cycle for one new fact, automated:
 1. pick dormant newborn expert (layer, expert)
 2. write sharp router first (deployment regime)
@@ -13,8 +14,8 @@ and the fact is rejected (modular reversibility).
 import sys, time, torch, json
 import numpy as np
 torch.set_num_threads(8)
-sys.path.insert(0,'/home/ubuntu/repos/rgf-poc/consolidator')
-sys.path.insert(0,'/home/ubuntu/repos/rgf-poc/tools')
+sys.path.insert(0,os.path.expanduser('~/repos/rgf-poc/consolidator'))
+sys.path.insert(0,os.path.expanduser('~/repos/rgf-poc/tools'))
 from engine import Brain, forward
 from gtokenizer import tok as gtok
 from moesurgery import quant_row, gguf_layout

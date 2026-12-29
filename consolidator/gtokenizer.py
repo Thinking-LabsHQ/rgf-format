@@ -1,12 +1,13 @@
+import os
 """local BPE tokenizer reading vocab+merges straight from the GGUF. no server needed."""
 import sys, regex as re
-sys.path.insert(0,"/home/ubuntu/robotic-lab/llama-src/gguf-py")
+sys.path.insert(0,os.path.expanduser("~/robotic-lab/llama-src/gguf-py"))
 from gguf import GGUFReader
 
 GPT2_PAT=r"""'s|'t|'re|'ve|'m|'ll|'d| ?\p{L}+| ?\p{N}+| ?[^\s\p{L}\p{N}]+|\s+(?!\S)|\s+"""
 
 class GTok:
-    def __init__(self,path="/home/ubuntu/robotic-lab/models/robotic15/cache/thinker.gguf"):
+    def __init__(self,path=os.path.expanduser("~/robotic-lab/models/robotic15/cache/thinker.gguf")):
         r=GGUFReader(path)
         f=r.fields['tokenizer.ggml.tokens']; idx,parts=f.data,f.parts
         self.vocab=[bytes(parts[idx[i]]) for i in range(len(idx))]

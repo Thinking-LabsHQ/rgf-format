@@ -1,3 +1,4 @@
+import os
 #!/usr/bin/env python3
 """continuous neurogenesis growth daemon for robotic-1.5.
 
@@ -13,7 +14,7 @@ generation, requires ~2x thinker size free during grow+recompose.
 """
 import sys, os, time, json
 import numpy as np
-sys.path.insert(0,'/home/ubuntu/repos/rgf-poc/tools')
+sys.path.insert(0,os.path.expanduser('~/repos/rgf-poc/tools'))
 from neurogen import neurogenesis_grow
 from dormant import write_dormant_routers
 from moesurgery import gguf_layout

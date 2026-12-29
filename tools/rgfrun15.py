@@ -1,3 +1,4 @@
+import os
 #!/usr/bin/env python3
 """rgfrun15: run robotic-1.5 from the single .rgf artifact.
 extracts components on demand (stock runtimes need file paths), boots text+vision
@@ -5,8 +6,8 @@ server with embedded Robotics identity. image generation via sd.cpp when request
 """
 import sys, os, json, struct, subprocess, time, urllib.request
 
-CONTAINER='/home/ubuntu/robotic-lab/models/robotic15/robotic-1.5.rgf'
-CACHE='/home/ubuntu/robotic-lab/models/robotic15/cache'
+CONTAINER=os.path.expanduser('~/robotic-lab/models/robotic15/robotic-1.5.rgf')
+CACHE=os.path.expanduser('~/robotic-lab/models/robotic15/cache')
 def load_identity(idx):
     return idx.get('identity',{}).get('system_prompt','')
 
@@ -41,7 +42,7 @@ def main():
     thinker=extract(CONTAINER,comps['thinker'])
     mmproj=extract(CONTAINER,comps['mmproj'])
     print('booting Robotics 1.5 text+vision server...',flush=True)
-    subprocess.Popen(['/home/ubuntu/robotic-lab/llama-src/build/bin/llama-server',
+    subprocess.Popen([os.path.expanduser('~/robotic-lab/llama-src/build/bin/llama-server'),
         '-m',thinker,'--mmproj',mmproj,'--port','8400','-c','4096','-t','8'],
         stdout=open('/tmp/r15-boot.log','w'),stderr=subprocess.STDOUT)
     time.sleep(50)
@@ -66,7 +67,7 @@ def gen_image(prompt,out='/tmp/r15-gen.png',steps=8):
     zi=extract(CONTAINER,comps['z-image'])
     zv=extract(CONTAINER,comps['z-vae'])
     zt=extract(CONTAINER,comps['z-textenc'])
-    subprocess.run(['/home/ubuntu/repos/sd-cpp/build/bin/sd-cli',
+    subprocess.run([os.path.expanduser('~/repos/sd-cpp/build/bin/sd-cli'),
         '--diffusion-model',zi,'--vae',zv,'--llm',zt,
         '-p',prompt,'-o',out,'--steps',str(steps),'--cfg-scale','1.0','-W','512','-H','512','-t','8'],
         capture_output=True,timeout=1200)

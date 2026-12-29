@@ -1,3 +1,4 @@
+import os
 #!/usr/bin/env python3
 """evo2: proper evolutionary search with inheritance.
 mutates the BEST genome (small perturbations) instead of random restarts.
@@ -5,9 +6,9 @@ acceptance: mutant kept if fitness < best - noise_margin (conservative).
 measurement noise mapped by gen0 repeated-baseline measurements.
 """
 import sys, os, json, time, random
-sys.path.insert(0,'/home/ubuntu/repos/rgf-poc/tools')
+sys.path.insert(0,os.path.expanduser('~/repos/rgf-poc/tools'))
 # core machinery imported from evo.py
-exec(open('/home/ubuntu/repos/rgf-poc/tools/evo.py').read().split('def random_genome')[0])
+exec(open(os.path.expanduser('~/repos/rgf-poc/tools/evo.py')).read().split('def random_genome')[0])
 
 LOG2='/tmp/evo2.log'
 STATE2='/tmp/evo2-state.json'

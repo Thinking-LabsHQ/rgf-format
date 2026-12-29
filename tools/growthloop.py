@@ -1,8 +1,9 @@
+import os
 #!/usr/bin/env python3
 """continuous growth loop — runs cycles back-to-back with disk guard.
 validates coherence every 5 cycles. logs cumulative growth."""
 import sys, os, time, subprocess, shutil
-sys.path.insert(0,'/home/ubuntu/repos/rgf-poc/tools')
+sys.path.insert(0,os.path.expanduser('~/repos/rgf-poc/tools'))
 from growthdaemon import growth_cycle, load_state, save_state, log
 
 def disk_free_gb():

@@ -1,3 +1,4 @@
+import os
 #!/usr/bin/env python3
 """least-squares rank-1 content write experiment.
 target: teach novel fact 'the capital of Zorblaxia is Rexburg' such that fresh-context
@@ -9,7 +10,7 @@ logs /tmp/leastsq.log
 """
 import sys, os, json, time, subprocess
 import numpy as np
-sys.path.insert(0,'/home/ubuntu/repos/rgf-poc/tools')
+sys.path.insert(0,os.path.expanduser('~/repos/rgf-poc/tools'))
 from moesurgery import gguf_layout, quant_row, dequant_row, QK
 from urllib.request import urlopen
 from urllib.parse import quote
@@ -24,7 +25,7 @@ def log(m):
 def boot_probe():
     os.system("for pid in $(ps aux | grep 'probe-server' | grep -v grep | awk '{print $2}'); do kill $pid 2>/dev/null; done")
     time.sleep(2)
-    p=subprocess.Popen(['/home/ubuntu/repos/rgf-poc/probe/probe-server',MODEL,'8399'],
+    p=subprocess.Popen([os.path.expanduser('~/repos/rgf-poc/probe/probe-server'),MODEL,'8399'],
                        stdout=open('/tmp/probe-lsq.log','w'),stderr=subprocess.STDOUT)
     time.sleep(55)
     return p

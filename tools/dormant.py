@@ -1,9 +1,10 @@
+import os
 """dormant-birth neurogenesis: clones born with suppressed routing.
 router clone row = -c * mean_input_direction: strongly negative logits on typical
 inputs, clones never selected, grown model functionally identical to base.
 content writes later raise routing selectively. zero degradation by construction."""
 import sys, numpy as np, json, urllib.request
-sys.path.insert(0,'/home/ubuntu/repos/rgf-poc/tools')
+sys.path.insert(0,os.path.expanduser('~/repos/rgf-poc/tools'))
 from moesurgery import gguf_layout
 
 def capture_mean_direction(probe,layer,texts):

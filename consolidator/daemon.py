@@ -1,3 +1,4 @@
+import os
 """consolidation daemon — the automated perpetual learning loop.
 
 cycle per fact:
@@ -12,4 +13,4 @@ amortization: ctrl reference states are computed once per batch and reused
 across facts. the cycle is the gate: nothing awakens unconsolidated.
 status: components validated individually 2025-12-28; integration in progress.
 """
-CYCLE_STATE='/home/ubuntu/robotic-lab/models/robotic15/cycle-state.json'
+CYCLE_STATE=os.path.expanduser('~/robotic-lab/models/robotic15/cycle-state.json')

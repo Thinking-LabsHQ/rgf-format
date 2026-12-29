@@ -1,3 +1,4 @@
+import os
 """batch consolidation: N facts per run, amortized cost.
 
 speed design (measured: single-fact step ~250s because 6 ctrl forwards+backward dominate):
@@ -11,7 +12,7 @@ speed design (measured: single-fact step ~250s because 6 ctrl forwards+backward 
 import sys, time, torch
 import numpy as np
 torch.set_num_threads(8)
-sys.path.insert(0,'/home/ubuntu/repos/rgf-poc/consolidator')
+sys.path.insert(0,os.path.expanduser('~/repos/rgf-poc/consolidator'))
 from engine import Brain, forward
 from gtokenizer import tok as gtok
 

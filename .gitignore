@@ -1,3 +1,7 @@
-target/
-*.gguf
 __pycache__/
+*.pyc
+build/
+target/
+*.so
+probe/probe-server
+probe/probe-thinker-bin

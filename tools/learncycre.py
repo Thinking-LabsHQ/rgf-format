@@ -1,3 +1,4 @@
+import os
 #!/usr/bin/env python3
 """autonomous neurogenesis learning cycle:
 1. capture activations on new knowledge text (probe on dormant-grown model)
@@ -8,12 +9,12 @@
 """
 import sys, os, subprocess, time, json, urllib.request, shutil
 import numpy as np
-sys.path.insert(0,'/home/ubuntu/repos/rgf-poc/tools')
+sys.path.insert(0,os.path.expanduser('~/repos/rgf-poc/tools'))
 from moesurgery import gguf_layout, quant_row, dequant_row, QK
 from dormant import capture_mean_direction
 
-LLAMA='/home/ubuntu/robotic-lab/llama-src/build/bin'
-PROBE='/home/ubuntu/repos/rgf-poc/probe/probe-server'
+LLAMA=os.path.expanduser('~/robotic-lab/llama-src/build/bin')
+PROBE=os.path.expanduser('~/repos/rgf-poc/probe/probe-server')
 
 def kill_portal():
     os.system("for pid in $(ps aux | grep -E 'probe-server|llama-server' | grep -v grep | awk '{print $2}'); do kill $pid 2>/dev/null; done")

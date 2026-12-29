@@ -1,3 +1,4 @@
+import os
 #!/usr/bin/env python3
 """H1 experiment: natural expert amplification.
 step1: discover router logits tensor name via /graphnames
@@ -8,7 +9,7 @@ step5: measure domain/control perplexity vs dormant reference (1.7582 / 32.88)
 """
 import sys, json, subprocess, time, os
 import numpy as np
-sys.path.insert(0,'/home/ubuntu/repos/rgf-poc/tools')
+sys.path.insert(0,os.path.expanduser('~/repos/rgf-poc/tools'))
 from urllib.request import urlopen
 from urllib.parse import quote
 

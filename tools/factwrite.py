@@ -1,3 +1,4 @@
+import os
 #!/usr/bin/env python3
 """factwrite: write a retrievable fact into a clone expert via chained semantic keys.
 Validated recipe (docs/research/NEUROGENESIS.md 2025-12-28b):
@@ -25,9 +26,9 @@ def cap(text, layer, probe=PROBE):
     return np.array(v, dtype=np.float32)
 
 _VOCAB = {}
-def token_id(text, model='/home/ubuntu/robotic-lab/models/robotic15/cache/thinker.gguf'):
+def token_id(text, model=os.path.expanduser('~/robotic-lab/models/robotic15/cache/thinker.gguf')):
     if model not in _VOCAB:
-        sys.path.insert(0, '/home/ubuntu/robotic-lab/llama-src/gguf-py')
+        sys.path.insert(0, os.path.expanduser('~/robotic-lab/llama-src/gguf-py'))
         from gguf import GGUFReader
         r = GGUFReader(model)
         f = r.fields['tokenizer.ggml.tokens']

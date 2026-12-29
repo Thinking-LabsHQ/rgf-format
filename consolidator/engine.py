@@ -1,3 +1,4 @@
+import os
 """consolidator engine: torch autograd forward over the GGUF brain directly.
 
 the consolidation motor that lives with the artifact: newborn neurons pass through
@@ -5,11 +6,11 @@ here before awakening. frozen weights stream dequantized from the gguf mmap;
 trainable neurons are torch parameters initialized from the current bytes.
 """
 import sys, numpy as np, torch, math
-sys.path.insert(0,"/home/ubuntu/repos/rgf-poc/tools")
+sys.path.insert(0,os.path.expanduser("~/repos/rgf-poc/tools"))
 from moesurgery import gguf_layout, dequant_row
 
 Q4K=12; Q6K=14; F32=0
-MODEL="/home/ubuntu/robotic-lab/models/robotic15/cache/thinker.gguf"
+MODEL=os.path.expanduser("~/robotic-lab/models/robotic15/cache/thinker.gguf")
 
 class Brain:
     def __init__(self, path=MODEL):

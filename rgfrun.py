@@ -1,9 +1,10 @@
+import os
 """RGF reference executor end-to-end proof: stock llama-server + python host
 guardian + embedded WASM executive. teach a fact; the guest writes it into the
 gguf through journaled host surgery; restart; verify recall changed behavior.
 """
 import sys, os, json, struct, time, subprocess, urllib.request, signal
-sys.path.insert(0,'/home/ubuntu/robotic-lab/llama-src/gguf-py')
+sys.path.insert(0,os.path.expanduser('~/robotic-lab/llama-src/gguf-py'))
 import numpy as np
 from gguf import GGUFReader
 from wasmtime import Store, Module, Linker, Engine, Func, FuncType, ValType

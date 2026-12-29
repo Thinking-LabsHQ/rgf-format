@@ -1,3 +1,4 @@
+import os
 """micro-consolidation: gradient training of newborn neurons only.
 
 positive: question -> answer tokens (CE loss on answer positions)
@@ -5,7 +6,7 @@ controls: other questions -> KL preservation vs frozen outputs
 trainable: one expert's gate/up/down + its router row. everything else frozen.
 """
 import sys, time, torch, numpy as np
-sys.path.insert(0,'/home/ubuntu/repos/rgf-poc/consolidator')
+sys.path.insert(0,os.path.expanduser('~/repos/rgf-poc/consolidator'))
 from engine import Brain, forward
 
 def consolidate(brain, layer, expert, pos_prompt, pos_answer, ctrl_prompts, tok, steps=12, lr=3e-3, log=print):
@@ -64,7 +65,7 @@ def consolidate(brain, layer, expert, pos_prompt, pos_answer, ctrl_prompts, tok,
 
 def fold_back(brain, layer, expert, params):
     """write trained expert weights back into the GGUF (requantized in place)."""
-    sys.path.insert(0,'/home/ubuntu/repos/rgf-poc/tools')
+    sys.path.insert(0,os.path.expanduser('~/repos/rgf-poc/tools'))
     from moesurgery import quant_row
     lay=brain.lay
     for kind in ('gate','up','down'):

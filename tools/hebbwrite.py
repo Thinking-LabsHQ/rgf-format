@@ -1,8 +1,9 @@
+import os
 """hebbian content writer — differentiates clone experts toward domain statistics.
 capture mean activations on domain text at target layers, write directions into
 the cloned expert slots (indices >= base_nexp)."""
 import sys, numpy as np, json, urllib.request
-sys.path.insert(0,'/home/ubuntu/repos/rgf-poc/tools')
+sys.path.insert(0,os.path.expanduser('~/repos/rgf-poc/tools'))
 from moesurgery import gguf_layout, quant_row, dequant_row, QK
 
 PROBE='http://127.0.0.1:8399'

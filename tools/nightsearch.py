@@ -1,3 +1,4 @@
+import os
 #!/usr/bin/env python3
 """overnight automated neurogenesis content search.
 iterates write configurations, measures domain/control perplexity, logs everything.
@@ -5,14 +6,14 @@ state persisted in /tmp/nightsearch-state.json — resumable.
 """
 import sys, os, json, time, subprocess, shutil
 import numpy as np
-sys.path.insert(0,'/home/ubuntu/repos/rgf-poc/tools')
+sys.path.insert(0,os.path.expanduser('~/repos/rgf-poc/tools'))
 from moesurgery import gguf_layout, quant_row, dequant_row, QK
 
 STATE='/tmp/nightsearch-state.json'
 LOG='/tmp/nightsearch.log'
 BASE='/tmp/thinker-g4pure.gguf'   # dormant-grown reference, never mutated
 WORK='/tmp/thinker-g5awake.gguf'  # experiment file
-LLAMA='/home/ubuntu/robotic-lab/llama-src/build/bin'
+LLAMA=os.path.expanduser('~/robotic-lab/llama-src/build/bin')
 
 def log(msg):
     line=f"[{time.strftime('%H:%M:%S')}] {msg}"

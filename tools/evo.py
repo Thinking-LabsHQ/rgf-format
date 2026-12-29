@@ -1,3 +1,4 @@
+import os
 #!/usr/bin/env python3
 """evolutionary write search — overnight loop.
 substrate: layer-40 clone experts in /tmp/evo-thinker.gguf (dormant-grown brain).
@@ -9,13 +10,13 @@ self-contained, resumable via /tmp/evo-state.json, logs /tmp/evo.log
 """
 import sys, os, json, time, subprocess, random
 import numpy as np
-sys.path.insert(0,'/home/ubuntu/repos/rgf-poc/tools')
+sys.path.insert(0,os.path.expanduser('~/repos/rgf-poc/tools'))
 from moesurgery import gguf_layout
 
 MODEL='/tmp/evo-thinker.gguf'
 LOG='/tmp/evo.log'
 STATE='/tmp/evo-state.json'
-LLAMA='/home/ubuntu/robotic-lab/llama-src/build/bin'
+LLAMA=os.path.expanduser('~/robotic-lab/llama-src/build/bin')
 LAYER=40
 random.seed(int(os.environ.get('EVOSEED','42')))
 

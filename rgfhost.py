@@ -1,3 +1,4 @@
+import os
 """RGF reference executor (python host): drives a stock llama-server for
 inference/probes, performs journaled weight surgery on the GGUF, runs the
 embedded WASM executive for write logic. the host is the only guardian.
@@ -5,7 +6,7 @@ embedded WASM executive for write logic. the host is the only guardian.
 usage: python3 rgfhost.py model.gguf
 """
 import sys, os, json, struct, time, subprocess, urllib.request, hashlib, signal
-sys.path.insert(0,'/home/ubuntu/robotic-lab/llama-src/gguf-py')
+sys.path.insert(0,os.path.expanduser('~/robotic-lab/llama-src/gguf-py'))
 import numpy as np
 from gguf import GGUFReader
 

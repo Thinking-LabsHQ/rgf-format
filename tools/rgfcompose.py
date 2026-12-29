@@ -1,3 +1,4 @@
+import os
 """rgf-compose: pack component ggufs into a single .rgf container.
 
 layout (aligned to 64 bytes):
@@ -84,7 +85,7 @@ def extract(path,component,out_path):
 
 if __name__=='__main__':
     import sys
-    base='/home/ubuntu/robotic-lab/models/robotic15'
+    base=os.path.expanduser('~/robotic-lab/models/robotic15')
     comps=[
         ('thinker',f'{base}/thinker-q4_k_m.gguf','brain'),
         ('mmproj',f'{base}/mmproj-q8.gguf','vision'),
@@ -93,7 +94,7 @@ if __name__=='__main__':
         ('z-textenc',f'{base}/z-textenc-4b.gguf','imagegen-textenc'),
     ]
     if sys.argv[1:]==['build']:
-        compose('/home/ubuntu/robotic-lab/models/robotic15/robotic-1.5.rgf',comps,
+        compose(os.path.expanduser('~/robotic-lab/models/robotic15/robotic-1.5.rgf'),comps,
                 plastic_map={'format':'moe-router-keys','status':'pending-expert-measurement'})
     elif sys.argv[1:2]==['index']:
         print(json.dumps(read_index(sys.argv[2]),indent=1)[:2000])

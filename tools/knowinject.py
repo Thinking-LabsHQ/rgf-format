@@ -1,3 +1,4 @@
+import os
 #!/usr/bin/env python3
 """knowledge injection with measurement calibration.
 teaches one novel fact via key-value injection into clone experts at layer 40:
@@ -9,8 +10,8 @@ self-contained, resumable, logs to /tmp/knowinject.log
 """
 import sys, os, json, time, subprocess
 import numpy as np
-sys.path.insert(0,'/home/ubuntu/repos/rgf-poc/tools')
-exec(open('/home/ubuntu/repos/rgf-poc/tools/nightsearch.py').read().split('CONFIGS=')[0])
+sys.path.insert(0,os.path.expanduser('~/repos/rgf-poc/tools'))
+exec(open(os.path.expanduser('~/repos/rgf-poc/tools/nightsearch.py')).read().split('CONFIGS=')[0])
 from urllib.request import urlopen
 from urllib.parse import quote
 
@@ -28,7 +29,7 @@ ANSWER="Nimburst"
 def boot_probe():
     os.system("for pid in $(ps aux | grep 'probe-server' | grep -v grep | awk '{print $2}'); do kill $pid 2>/dev/null; done")
     time.sleep(2)
-    subprocess.Popen(['/home/ubuntu/repos/rgf-poc/probe/probe-server',WORK,'8399'],
+    subprocess.Popen([os.path.expanduser('~/repos/rgf-poc/probe/probe-server'),WORK,'8399'],
                      stdout=open('/tmp/probe-ki.log','w'),stderr=subprocess.STDOUT)
     time.sleep(46)
 
