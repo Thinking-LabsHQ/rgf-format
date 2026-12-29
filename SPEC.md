@@ -2,7 +2,7 @@
 
 **A self-modifying model artifact format derived from GGUF.**
 
-Status: draft, design phase. Authors: ThinkingLabs.
+Status: draft, reference converter validated. Authors: ThinkingLabs.
 License intent: MIT (format), MIT (reference implementation).
 
 ---
