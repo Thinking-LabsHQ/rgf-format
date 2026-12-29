@@ -8,7 +8,7 @@ cycle:
 4. log params/hour and cumulative growth
 
 growth is capacity-neutral by design; content writes plug into step 1.5 when the
-mechanism lands (see NEUROGENESIS.md frontier). disk-aware: keeps only current
+mechanism lands (see docs/research/NEUROGENESIS.md frontier). disk-aware: keeps only current
 generation, requires ~2x thinker size free during grow+recompose.
 """
 import sys, os, time, json

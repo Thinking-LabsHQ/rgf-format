@@ -11,12 +11,16 @@ self-calibrates weights through the host guardian).
 
 ## Contents
 
-- `spec` — the format specification (see below)
+- `SPEC.md` — the format specification (draft)
 - `src/lib.rs` — the embedded executive: memory write logic compiled to WASM
-- `rgfrun.py` — reference executor host: inference probing, journaled weight
+- `rgfhost.py` — reference executor host: inference probing, journaled weight
   surgery, guardian enforcement, behavioral verification
-- `hosttest.py` — sandbox proof: WASM guest writes/calibrates weights through
-  the host API
+- `rgfrun.py` / `hosttest.py` — end-to-end and sandbox proofs of the executor
+- `consolidator/` — consolidation pipeline components
+- `probe/` — probe server for internal-state measurement
+- `tools/` — experiment scripts from the research iterations, indexed in
+  `tools/README.md`
+- `docs/research/` — research notes and iteration logs
 
 ## Architecture
 

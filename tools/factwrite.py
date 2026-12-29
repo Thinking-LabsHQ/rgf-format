@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """factwrite: write a retrievable fact into a clone expert via chained semantic keys.
-Validated recipe (NEUROGENESIS.md 2025-12-28b):
+Validated recipe (docs/research/NEUROGENESIS.md 2025-12-28b):
   unit_k: gate/up row = k*normalize(x_trigger - mean(x_contrasts)); value = (gain/h)*outrow(token).
   Chain: prompt-state unit injects a discourse opener (' The'); answer-slot unit injects the name.
 Usage: python3 factwrite.py MODEL --expert 128 --unit0 0 --unit1 1 --layer 47 \
